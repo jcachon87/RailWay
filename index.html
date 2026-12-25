@@ -10,7 +10,7 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script src="config.js"></script>
+<script src="config.js?v=3"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RailWay (prototipo)</title>
@@ -343,6 +343,7 @@ pick();sync();upd();
 </script>
 <script>
 (()=>{
+const CFGM=()=>!window.CAB_CONFIG?'No se ha cargado config.js (el móvil tiene una copia antigua). Borra los datos del sitio y recarga.':'config.js está cargado pero sin los datos de Firebase (apiKey vacía).';
 const C=window.CAB_CONFIG||{},F=C.firebase||{},g=id=>document.getElementById(id),
 esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
 UN=u=>(u||'').trim().toLowerCase(),AE=u=>/@/.test(u)?UN(u):UN(u)+'@usuarios.cabina.app',MAIL=/^\S+@\S+\.\S+$/,
@@ -363,7 +364,7 @@ const isNet=e=>e&&(e.code==='auth/network-request-failed'||e.code==='unavailable
 try{const ru=localStorage.getItem('cab_user');if(ru){g('lu').value=ru;g('lr').checked=true}}catch(e){}
 g('cont').textContent=C.contacto||'el administrador de la aplicación';
 g('fl').onsubmit=async ev=>{ev.preventDefault();const u=g('lu').value,p=g('lp').value;msg('lm','Comprobando…',1);g('lb').disabled=true;
-try{if(!F.apiKey)throw{m:'Falta configurar el servidor de cuentas (config.js).'};let r;
+try{if(!F.apiKey)throw{m:CFGM()};let r;
 try{await init();const c=await au.signInWithEmailAndPassword(AE(u),p),uid=c.user.uid;let adm=false;try{adm=(await db.collection('admins').doc(uid).get()).exists}catch(e){}
 const d=await db.collection('usuarios').doc(uid).get(),est=d.exists?d.data().estado:'pendiente';
 if(est!=='aprobado'&&!adm){await au.signOut();throw{code:'estado/'+est}}
@@ -376,7 +377,7 @@ catch(e){msg('lm',em(e))}finally{g('lb').disabled=false}};
 g('lfor').onclick=async()=>{const u=g('lu').value.trim();
 if(!u)return msg('lm','Escribe arriba tu email y vuelve a pulsar.');
 if(!MAIL.test(u))return msg('lm','Tu cuenta es antigua (solo usuario): entra y vincula tu email en Ajustes, o contacta con '+(C.contacto||'el administrador')+'.');
-msg('lm','Enviando…',1);try{if(!F.apiKey)throw{m:'Falta configurar el servidor de cuentas (config.js).'};await init();au.languageCode='es';await au.sendPasswordResetEmail(UN(u));msg('lm','Si ese email tiene cuenta, recibirás un correo con el enlace para cambiar la contraseña (mira también en spam).',1)}
+msg('lm','Enviando…',1);try{if(!F.apiKey)throw{m:CFGM()};await init();au.languageCode='es';await au.sendPasswordResetEmail(UN(u));msg('lm','Si ese email tiene cuenta, recibirás un correo con el enlace para cambiar la contraseña (mira también en spam).',1)}
 catch(e){msg('lm',isNet(e)?'Sin conexión: necesitas red.':em(e))}};
 g('vinc').onclick=async()=>{const e=UN(g('vemail').value);if(!MAIL.test(e))return msg('vmsg','Escribe un email válido.');
 try{au.languageCode='es';await au.currentUser.verifyBeforeUpdateEmail(e);msg('vmsg','Te hemos enviado un correo a '+e+'. Confírmalo y, después, entra con ese email.',1)}catch(x){msg('vmsg',em(x))}};
@@ -386,7 +387,7 @@ if(!PW.test(f.p))return msg('rm','Contraseña: mínimo 8 caracteres con 1 mayús
 if(f.n.length<3||!MAIL.test(f.e)||f.c.length<2)return msg('rm','Completa un email válido, tu nombre y tu empresa.');
 if(!g('rk').checked)return msg('rm','Debes aceptar el tratamiento de tus datos.');
 msg('rm','Enviando…',1);g('rb').disabled=true;
-try{if(!F.apiKey)throw{m:'Falta configurar el servidor de cuentas (config.js).'};await init();const c=await au.createUserWithEmailAndPassword(AE(f.u),f.p);
+try{if(!F.apiKey)throw{m:CFGM()};await init();const c=await au.createUserWithEmailAndPassword(AE(f.u),f.p);
 await db.collection('usuarios').doc(c.user.uid).set({usuario:f.u,nombre:f.n,email:f.e,empresa:f.c,estado:'pendiente',creado:firebase.firestore.FieldValue.serverTimestamp()});await au.signOut();
 g('reg').hidden=true;g('auth').hidden=false;g('lu').value=f.u;g('fr').reset();msg('lm','Solicitud enviada. Podrás entrar cuando el administrador la apruebe.',1)}
 catch(e){msg('rm',isNet(e)?'Sin conexión: necesitas red para crear la cuenta.':em(e))}finally{g('rb').disabled=false}};
