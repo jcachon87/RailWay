@@ -1,0 +1,20 @@
+RAILWAY · CÓMO ACTIVAR LAS CUENTAS (una sola vez, unos 15 minutos)
+
+La aplicación guarda las cuentas en Firebase (servicio gratuito de Google). Sin esto nadie puede entrar.
+
+1. Entra en console.firebase.google.com con una cuenta de Google y pulsa "Crear un proyecto". Desactiva Google Analytics.
+2. Menú "Compilación" > "Authentication" > "Comenzar" > pestaña "Sign-in method" > activa "Correo electrónico/contraseña".
+3. Menú "Compilación" > "Firestore Database" > "Crear base de datos". Elige una región de Europa (por ejemplo europe-west1) y modo de producción.
+4. En Firestore, pestaña "Reglas": borra lo que haya, pega el contenido de firestore.rules y pulsa "Publicar".
+5. Rueda de ajustes > "Configuración del proyecto" > "Tus apps" > icono web "</>": registra la app y copia los 4 datos (apiKey, authDomain, projectId, appId) en el archivo config.js. En "contacto" pon tu email.
+6. Sube esta carpeta a un alojamiento con HTTPS (Netlify, GitHub Pages...). Si Firebase protesta por el dominio: Authentication > Settings > Dominios autorizados > añade el tuyo.
+7. Abre la app, pulsa "Crear cuenta nueva" y crea TU cuenta (será tu usuario administrador).
+8. En Firebase > Authentication > Users, copia el "UID de usuario" de tu cuenta.
+9. En Firestore, pulsa "Iniciar colección", llámala admins, y crea un documento cuyo ID sea ese UID (añade un campo cualquiera, por ejemplo activo = true).
+10. Entra en la app con tu usuario: en Ajustes aparece "Panel de administración", donde verás las solicitudes y podrás aprobarlas o denegarlas.
+
+Notas
+- Los usuarios inician sesión con el nombre de usuario; internamente se guarda como un email técnico (usuario@usuarios.cabina.app).
+- Sin conexión: tras un acceso correcto con red, el mismo usuario puede entrar sin red durante 7 días. Una cuenta denegada o revocada deja de entrar en cuanto el móvil se conecte.
+- La complejidad de la contraseña se exige en la app; las cuentas nuevas no entran hasta que tú las apruebes.
+- Cambia tu contraseña si la has compartido en algún sitio. No la escribas en archivos de configuración.

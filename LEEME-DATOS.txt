@@ -1,0 +1,31 @@
+RAILWAY - ACTUALIZACIÓN DE DATOS (CVM, LTV, ICL)
+================================================
+
+La app NO lleva los datos "dentro": los lee de la carpeta "datos" que está junto a index.html
+en tu alojamiento (datos/datos.json y datos/version.json).
+
+Al abrir la app (y al volver a ella tras 30 minutos) hace esto sola:
+  1. Pregunta a datos/version.json qué versión hay publicada.
+  2. Si es más nueva que la que tiene, descarga datos.json, comprueba su firma (SHA-256),
+     la valida y la aplica al momento. Muestra un aviso: "Datos actualizados".
+  3. Guarda una copia en el móvil. Sin cobertura usa la última copia guardada.
+En Ajustes > Datos ves la versión, la fecha de las LTV y un botón "Buscar datos nuevos".
+
+LO QUE TIENES QUE HACER TÚ CADA VEZ QUE HAYA DOCUMENTOS NUEVOS
+  1. Deja los PDF nuevos (CVM, LTV diaria, ICL) en tu carpeta del PC.
+  2. Doble clic en "actualizar.bat" (programa RailWay-Actualizador).
+  3. Sube los 2 archivos que te indica (datos.json y version.json) a la carpeta "datos" de
+     tu alojamiento, sustituyendo los anteriores.  Hecho: el móvil los recoge al abrir la app.
+  Si el programa dice "No hay cambios", no hay nada que subir.
+
+SUBIR ARCHIVOS (opciones sencillas)
+  - Netlify: entra en tu sitio > Deploys > arrastra de nuevo la carpeta completa de la app
+    (con la carpeta "datos" actualizada).
+  - GitHub Pages: en tu repositorio, entra en la carpeta "datos" > Add file > Upload files
+    > selecciona los 2 archivos > Commit changes.
+
+IMPORTANTE
+  - Todo lo que subas al alojamiento es público para quien conozca la dirección. Los datos de
+    CVM/LTV/ICL son documentos internos de circulación: comprueba que tu empresa lo permite.
+  - La extracción es automática y NO está validada. Revisa el informe de cambios y compara con
+    el documento oficial ante cualquier duda. La app no sustituye a la documentación oficial.
