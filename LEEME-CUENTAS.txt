@@ -8,13 +8,15 @@ La aplicación guarda las cuentas en Firebase (servicio gratuito de Google). Sin
 4. En Firestore, pestaña "Reglas": borra lo que haya, pega el contenido de firestore.rules y pulsa "Publicar".
 5. Rueda de ajustes > "Configuración del proyecto" > "Tus apps" > icono web "</>": registra la app y copia los 4 datos (apiKey, authDomain, projectId, appId) en el archivo config.js. En "contacto" pon tu email.
 6. Sube esta carpeta a un alojamiento con HTTPS (Netlify, GitHub Pages...). Si Firebase protesta por el dominio: Authentication > Settings > Dominios autorizados > añade el tuyo.
-7. Abre la app, pulsa "Crear cuenta nueva" y crea TU cuenta (será tu usuario administrador).
+7. Abre la app, pulsa "Crear cuenta nueva" y crea TU cuenta con tu email real (será tu usuario administrador).
 8. En Firebase > Authentication > Users, copia el "UID de usuario" de tu cuenta.
 9. En Firestore, pulsa "Iniciar colección", llámala admins, y crea un documento cuyo ID sea ese UID (añade un campo cualquiera, por ejemplo activo = true).
 10. Entra en la app con tu usuario: en Ajustes aparece "Panel de administración", donde verás las solicitudes y podrás aprobarlas o denegarlas.
 
 Notas
-- Los usuarios inician sesión con el nombre de usuario; internamente se guarda como un email técnico (usuario@usuarios.cabina.app).
+- Los usuarios inician sesión con su EMAIL y contraseña. La pantalla de entrada tiene "He olvidado mi contraseña": Firebase envía un correo con el enlace para cambiarla (puede ir a spam).
+- Para que ese correo salga en español: Firebase > Authentication > pestaña "Plantillas" > "Restablecer contraseña" > lápiz > idioma Español (y, si quieres, cambia el remitente y el asunto).
+- Las cuentas antiguas (creadas solo con usuario) siguen entrando con su usuario. Para poder recuperar la contraseña, al entrar ven en Ajustes "Vincular email": reciben un correo, lo confirman y desde entonces entran con ese email.
 - Sin conexión: tras un acceso correcto con red, el mismo usuario puede entrar sin red durante 7 días. Una cuenta denegada o revocada deja de entrar en cuanto el móvil se conecte.
 - La complejidad de la contraseña se exige en la app; las cuentas nuevas no entran hasta que tú las apruebes.
 - Cambia tu contraseña si la has compartido en algún sitio. No la escribas en archivos de configuración.
