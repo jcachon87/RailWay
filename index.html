@@ -120,6 +120,7 @@ svg#map{aspect-ratio:3/2;height:auto}
 @media (orientation:landscape) and (min-width:900px) and (min-height:600px){
  #home:not([hidden]){grid-template-columns:minmax(420px,38%) minmax(0,1fr)}
 }
+#nv{margin:6px 0;padding:10px 14px;border-radius:14px;background:var(--card2);border:1px solid var(--acc);display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:14px}#nv button{padding:8px 12px;border-radius:10px;border:0;background:var(--acc);color:var(--on);font-weight:800;cursor:pointer;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -160,6 +161,7 @@ svg#map{aspect-ratio:3/2;height:auto}
 </div></div>
 <main id="app" hidden>
 <div id="al" hidden></div>
+<div id="nv" hidden role="status"><span>Hay una versión nueva de RailWay. Se usará la próxima vez que abras la app.</span><button id="nvb">Actualizar ahora</button></div>
 <div id="home">
 <header><div><b id="ln">Sin línea</b><br><span id="sen">–</span></div><button id="gear" class="gear" aria-label="Ajustes">⚙</button></header>
 <section class="top">
@@ -334,6 +336,7 @@ addEventListener('resize',()=>{if(window.LD&&!$('app').hidden)draw(window.LD[0],
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wake()});
 {const aw=LS('awake');if(aw!==null)$('awake').checked=aw==='1';$('awake').onchange=()=>{LS('awake',$('awake').checked?'1':'0');if($('awake').checked)wake();else if(wl){wl.release();wl=null;$('awn').textContent=''}}}
 $('lg2').innerHTML=$('dtxt').innerHTML;
+$('nvb').onclick=()=>location.reload();
 $('dok').onchange=()=>{$('dgps').disabled=$('dsim').disabled=!$('dok').checked};
 function enter(g){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){}wake();$('dis').remove();$('app').hidden=false;if(g)$('gps').onclick();else $('play').onclick();upd()}
 $('dgps').onclick=()=>enter(1);$('dsim').onclick=()=>enter(0);
@@ -401,6 +404,17 @@ g('admb').onclick=async()=>{g('cfg').hidden=true;g('adm').hidden=false;await loa
 g('out').onclick=async()=>{try{if(au)await au.signOut()}catch(e){}location.reload()};
 })();
 </script>
-<script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>
+if('serviceWorker' in navigator){
+ const had=!!navigator.serviceWorker.controller;let ctl=had,reg=null;
+ const chk=()=>{try{reg&&reg.update().catch(()=>{})}catch(e){}};
+ window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{reg=r;chk()}).catch(()=>{}));
+ setInterval(chk,30*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!ctl){ctl=true;return}
+  const app=document.getElementById('app');
+  if(!app||app.hidden){location.reload();return}
+  const b=document.getElementById('nv');if(b)b.hidden=false});
+}
+</script>
 </body>
 </html>
