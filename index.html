@@ -140,6 +140,18 @@ svg#map{aspect-ratio:3/2;height:auto}
 @keyframes avisoPulso{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 6px var(--glow)}}
 @media (min-width:700px) and (min-height:560px){#dis .box{max-width:820px}#dis h1{font-size:44px}#dis .pts{grid-template-columns:1fr 1fr}#dis .pts span{font-size:16px}#dis .pts b{font-size:18px}}
 @media (prefers-reduced-motion:reduce){#dis .ck{animation:none}}
+
+/* Informar de un problema */
+.hb{display:flex;gap:8px}
+#inf .infs{margin:0 0 6px;color:var(--mut);font-size:15px}
+#inf .tps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}
+#inf .tps button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border-radius:16px;border:2px solid var(--ln);background:var(--card);color:var(--tx);font:700 15px Barlow,sans-serif;cursor:pointer}
+#inf .tps button b{font-size:28px;line-height:1}
+#inf .tps button.on{border-color:var(--acc);background:var(--card2);box-shadow:0 0 0 3px var(--glow)}
+#inf select,#inf textarea{width:100%;padding:12px;font:500 16px Barlow,sans-serif;border-radius:14px;border:1px solid var(--ln);background:var(--card);color:var(--tx);outline:0}
+#inf select[hidden],#inf label[hidden]{display:none}
+.chip.nuevo{color:var(--amb)}.chip.resuelto{color:var(--grn)}.chip.descartado{color:var(--mut)}
+.ul a{color:var(--acc)}
 </style>
 </head>
 <body>
@@ -187,7 +199,7 @@ svg#map{aspect-ratio:3/2;height:auto}
 <div id="al" hidden></div>
 <div id="nv" hidden role="status"><span>Hay una versión nueva de RailWay. Se usará la próxima vez que abras la app.</span><button id="nvb">Actualizar ahora</button></div>
 <div id="home">
-<header><div><b id="ln">Sin línea</b><br><span id="sen">–</span></div><button id="gear" class="gear" aria-label="Ajustes">⚙</button></header>
+<header><div><b id="ln">Sin línea</b><br><span id="sen">–</span></div><div class="hb"><button id="rep" class="gear" aria-label="Informar de un problema">⚑</button><button id="gear" class="gear" aria-label="Ajustes">⚙</button></div></header>
 <section class="top">
   <div class="sign"><span class="num" id="vm">–</span></div>
   <div class="kv">
@@ -225,6 +237,7 @@ svg#map{aspect-ratio:3/2;height:auto}
 <h2>Cuenta</h2>
 <div class="row"><span id="who"></span><button id="out">Cerrar sesión</button></div>
 <div class="row"><button id="admb" hidden>Panel de administración</button></div>
+<div class="row"><button id="admi" hidden>Informes de problemas</button></div>
 <div id="vrow" hidden><div class="row"><input id="vemail" type="email" placeholder="tu@email.com" autocapitalize="none" style="flex:1"><button id="vinc">Vincular email</button></div><small style="color:var(--mut)">Tu cuenta es antigua (solo usuario). Vincula tu email para poder recuperar la contraseña. Recibirás un correo para confirmarlo y después entrarás con ese email.</small><p id="vmsg" class="msg"></p></div>
 <h2>Aviso legal</h2>
 <div id="lg2" class="txtc"></div>
@@ -235,6 +248,27 @@ svg#map{aspect-ratio:3/2;height:auto}
 <div class="row"><button id="dchk">Buscar datos nuevos</button></div>
 <p class="foot">Al abrir la app se comprueba sola si hay datos nuevos (con internet). Sin conexión usa la última copia guardada.</p>
 <div id="dtoast" class="dtoast" hidden></div>
+</div>
+<div id="inf" class="scr" hidden role="dialog" aria-modal="true" aria-labelledby="int"><div class="box">
+<h1 id="int">Informar de un problema</h1>
+<p class="infs">Hazlo con el tren parado. Cuéntanos qué falla y lo revisaremos.</p>
+<div class="tps" id="intp">
+<button type="button" data-t="mapa"><b>📍</b><span>Punto mal posicionado</span></button>
+<button type="button" data-t="dato"><b>⚠️</b><span>Dato erróneo</span></button>
+<button type="button" data-t="app"><b>🐞</b><span>Fallo de la app</span></button>
+<button type="button" data-t="idea"><b>💡</b><span>Sugerencia</span></button>
+</div>
+<label id="inevl" for="inev" hidden>¿Cuál? (próximos avisos)</label><select id="inev" hidden></select>
+<label for="intx">Detalle</label><textarea id="intx" maxlength="500" rows="4" placeholder="Ej.: el túnel empieza unos 300 m antes / esta limitación ya no está"></textarea>
+<label class="ck"><input id="ingps" type="checkbox" checked><span>Incluir mi posición GPS, la línea y el PK, para localizar el fallo.</span></label>
+<p id="inm" class="msg"></p>
+<div class="bt"><button id="insn" type="button">Enviar</button><button id="incn" class="alt" type="button">Cancelar</button></div>
+</div></div>
+<div id="inl" class="cfg" hidden>
+<header><button id="iback" class="gear" aria-label="Volver">←</button><b>Informes</b><span style="width:44px"></span></header>
+<div class="row"><select id="if"><option value="nuevo">Nuevos</option><option value="all">Todos</option><option value="resuelto">Resueltos</option><option value="descartado">Descartados</option></select><button id="ir">Actualizar</button><button id="icp">Copiar</button></div>
+<p id="im" class="msg"></p>
+<ul id="il" class="ul"></ul>
 </div>
 <div id="adm" class="cfg" hidden>
 <header><button id="aback" class="gear" aria-label="Volver">←</button><b>Usuarios</b><span style="width:44px"></span></header>
@@ -345,7 +379,7 @@ $('go').onclick=()=>{if(cur)setD(pk2d(cur,+$('pkin').value))};
 $('lsel').onchange=()=>{LS('lsel',$('lsel').value);fired=new Set();if(mode==='sim'){pick();d=0}upd()};
 document.querySelectorAll('#ty button').forEach(b=>b.onclick=()=>{ti=+b.dataset.t;LS('tt',ti);sync();upd()});
 function sync(){document.querySelectorAll('#ty button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===ti))}
-$('gps').onclick=()=>{if(!navigator.geolocation){$('st').textContent='Este navegador no ofrece GPS';return}run=false;$('play').textContent='▶ Iniciar marcha simulada';stopGps();mode='gps';prevD=null;wid=navigator.geolocation.watchPosition(p=>fix(p.coords.longitude,p.coords.latitude,p.coords.speed),e=>{$('st').textContent='GPS no disponible: '+e.message+'. Usa el simulador.'},{enableHighAccuracy:true,maximumAge:1000,timeout:15000})};
+$('gps').onclick=()=>{if(!navigator.geolocation){$('st').textContent='Este navegador no ofrece GPS';return}run=false;$('play').textContent='▶ Iniciar marcha simulada';stopGps();mode='gps';prevD=null;wid=navigator.geolocation.watchPosition(p=>{window.LF={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy,t:Date.now()};fix(p.coords.longitude,p.coords.latitude,p.coords.speed)},e=>{$('st').textContent='GPS no disponible: '+e.message+'. Usa el simulador.'},{enableHighAccuracy:true,maximumAge:1000,timeout:15000})};
 function applyTheme(){const m=$('th').value,r=document.documentElement;if(lsn){try{lsn.stop()}catch(e){}lsn=null}
 if(m==='light'||m==='dark'){r.dataset.theme=m;$('thn').textContent='';return}
 delete r.dataset.theme;$('thn').textContent='Sigue el modo del dispositivo';
@@ -371,7 +405,7 @@ pick();sync();upd();
 </script>
 <script>
 (()=>{
-const BETA='0.2';
+const BETA='0.4';
 const CFGM=()=>!window.CAB_CONFIG?'No se ha cargado config.js (el móvil tiene una copia antigua). Borra los datos del sitio y recarga.':'config.js está cargado pero sin los datos de Firebase (apiKey vacía).';
 const C=window.CAB_CONFIG||{},F=C.firebase||{},g=id=>document.getElementById(id),
 esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
@@ -401,7 +435,7 @@ r={usuario:UN(u),admin:adm};try{await cacheOff(u,p,adm)}catch(e){}}
 catch(e){if(isNet(e))r=await offLogin(u,p);else throw e}
 try{if(g('lr').checked)localStorage.setItem('cab_user',UN(u));else localStorage.removeItem('cab_user')}catch(e){}
 g('lp').value='';msg('lm','');g('auth').hidden=true;g('dis').hidden=false;
-g('who').textContent='Sesión: '+r.usuario+(r.off?' (sin conexión)':'');g('admb').hidden=!(r.admin&&!r.off);g('vrow').hidden=!(!r.off&&au&&au.currentUser&&/@usuarios\.cabina\.app$/.test(au.currentUser.email||''));if(r.admin&&!r.off)load()}
+g('who').textContent='Sesión: '+r.usuario+(r.off?' (sin conexión)':'');window.SES=r.usuario;g('admb').hidden=!(r.admin&&!r.off);g('admi').hidden=!(r.admin&&!r.off);flushInf();g('vrow').hidden=!(!r.off&&au&&au.currentUser&&/@usuarios\.cabina\.app$/.test(au.currentUser.email||''));if(r.admin&&!r.off)load()}
 catch(e){msg('lm',em(e))}finally{g('lb').disabled=false}};
 g('lfor').onclick=async()=>{const u=g('lu').value.trim();
 if(!u)return msg('lm','Escribe arriba tu email y vuelve a pulsar.');
@@ -427,6 +461,44 @@ const n=users.filter(u=>u.estado==='pendiente').length;g('admb').textContent='Pa
 async function load(){try{const q=await db.collection('usuarios').orderBy('creado','desc').get();users=q.docs.map(d=>Object.assign({id:d.id},d.data()));render();msg('um','')}catch(e){msg('um','No se pudo cargar la lista: '+em(e))}}
 g('ul').onclick=async ev=>{const b=ev.target.closest('button');if(!b)return;try{await db.collection('usuarios').doc(b.dataset.i).update({estado:b.dataset.e,revisado:firebase.firestore.FieldValue.serverTimestamp()});await load()}catch(e){msg('um','No se pudo actualizar: '+em(e))}};
 g('admb').onclick=async()=>{g('cfg').hidden=true;g('adm').hidden=false;await load()};g('aback').onclick=()=>{g('adm').hidden=true;g('cfg').hidden=false};g('uf').onchange=render;g('ur').onclick=load;
+
+/* ===== Informar de un problema ===== */
+const TP={mapa:'Punto mal posicionado',dato:'Dato erróneo',app:'Fallo de la app',idea:'Sugerencia'},TPI={mapa:'📍',dato:'⚠️',app:'🐞',idea:'💡'};
+let ictx=null,itp=null,inf=[],flg=false;
+const qInf=()=>{try{return JSON.parse(localStorage.getItem('rw_inf')||'[]')}catch(e){return[]}},sInf=a=>{try{localStorage.setItem('rw_inf',JSON.stringify(a.slice(-20)))}catch(e){}};
+function snap(){const l=cur,o={linea:l?l.id:null,pk:null,lat:null,lon:null,prec:null,vel:Math.round(v),modo:mode,sentido:s>0?'impar':'par'};
+if(l)o.pk=+d2pk(l,d).toFixed(3);
+if(mode==='gps'&&window.LF&&Date.now()-window.LF.t<60000){o.lat=+window.LF.lat.toFixed(6);o.lon=+window.LF.lon.toFixed(6);o.prec=Math.round(window.LF.acc)}
+else if(l&&mode!=='gps'){const q=posAt(l,d);o.lat=+q.lat.toFixed(6);o.lon=+q.lon.toFixed(6)}
+const E=(window.LD&&window.LD[1])||[];o.evs=E.slice(0,6).map(e=>{const x=desc(e);return x[2]+' ('+String(x[3]).split(' · ')[0]+') a '+fd(e.ds)});return o}
+g('rep').onclick=()=>{ictx=snap();itp=null;[...g('intp').children].forEach(b=>b.classList.remove('on'));
+g('inev').innerHTML='<option value="">Ninguno / otro sitio</option>'+ictx.evs.map((t,i)=>'<option value="'+i+'">'+esc(t)+'</option>').join('');
+g('inev').hidden=g('inevl').hidden=true;g('intx').value='';g('ingps').checked=true;g('insn').disabled=false;msg('inm','');g('inf').hidden=false;g('inf').scrollTo&&g('inf').scrollTo(0,0)};
+g('intp').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;itp=b.dataset.t;[...g('intp').children].forEach(x=>x.classList.toggle('on',x===b));const m=itp==='mapa'||itp==='dato';g('inev').hidden=g('inevl').hidden=!m;msg('inm','')};
+g('incn').onclick=()=>{g('inf').hidden=true};
+async function flushInf(){if(flg||!au||!au.currentUser||!navigator.onLine)return 0;flg=true;let n=0;
+try{let q=qInf();while(q.length){const o=q[0];await db.collection('informes').add({uid:au.currentUser.uid,usuario:String(window.SES||au.currentUser.email||'').slice(0,80),tipo:o.tipo,texto:o.texto,linea:o.linea,pk:o.pk,lat:o.lat,lon:o.lon,prec:o.prec,vel:o.vel,modo:o.modo,sentido:o.sentido,evento:o.evento,beta:o.beta,datos:o.datos,pantalla:o.pantalla,creado:firebase.firestore.FieldValue.serverTimestamp(),estado:'nuevo'});q.shift();sInf(q);n++}}catch(e){}
+flg=false;return n}
+addEventListener('online',()=>{flushInf()});
+g('insn').onclick=async()=>{if(!itp)return msg('inm','Elige el tipo de problema.');
+const tx=g('intx').value.trim();if((itp==='app'||itp==='idea')&&tx.length<5)return msg('inm','Cuéntanos brevemente qué pasa.');
+const o={tipo:itp,texto:tx.slice(0,500),linea:null,pk:null,lat:null,lon:null,prec:null,vel:null,modo:ictx.modo,sentido:ictx.sentido,evento:null,beta:BETA,datos:String(D.dataVer||''),pantalla:innerWidth+'x'+innerHeight};
+if(g('ingps').checked)Object.assign(o,{linea:ictx.linea,pk:ictx.pk,lat:ictx.lat,lon:ictx.lon,prec:ictx.prec,vel:ictx.vel});
+const ei=g('inev').value;if((itp==='mapa'||itp==='dato')&&ei!=='')o.evento=ictx.evs[+ei];
+const q=qInf();q.push(o);sInf(q);g('insn').disabled=true;msg('inm','Enviando…',1);
+await flushInf();
+if(!qInf().length){msg('inm','Enviado. ¡Gracias!',1);setTimeout(()=>{g('inf').hidden=true},1400)}
+else{msg('inm','Guardado. Se enviará cuando haya conexión y hayas entrado con tu cuenta.',1);setTimeout(()=>{g('inf').hidden=true},2200)}};
+const rInf=()=>{const f=g('if').value,L=inf.filter(u=>f==='all'||u.estado===f);
+g('il').innerHTML=L.map(u=>{const mp=u.lat!=null&&u.lon!=null?' · <a href="https://www.google.com/maps?q='+encodeURIComponent(u.lat+','+u.lon)+'" target="_blank" rel="noopener">ver en mapa</a>':'';
+return'<li><b>'+(TPI[u.tipo]||'')+' '+esc(TP[u.tipo]||u.tipo)+'</b> <span class="chip '+esc(u.estado)+'">'+esc(u.estado)+'</span><br>'+esc(fmt(u.creado))+' · '+esc(u.usuario)+' · Beta '+esc(u.beta)+'<br>'+(u.linea?'L'+esc(u.linea)+' · PK '+esc(u.pk)+' · '+esc(u.vel)+' km/h · ':'')+esc(u.modo)+mp+(u.evento?'<br>Aviso: '+esc(u.evento):'')+(u.texto?'<br>'+esc(u.texto):'')+'<div class="bt2"><button data-i="'+esc(u.id)+'" data-e="resuelto">Resuelto</button><button data-i="'+esc(u.id)+'" data-e="descartado">Descartar</button><button data-i="'+esc(u.id)+'" data-e="nuevo">Reabrir</button></div></li>'}).join('')||'<li>No hay informes en esta lista.</li>';
+const n=inf.filter(u=>u.estado==='nuevo').length;g('admi').textContent='Informes de problemas'+(n?' ('+n+' nuevos)':'')};
+async function loadInf(){try{const q=await db.collection('informes').orderBy('creado','desc').limit(100).get();inf=q.docs.map(d=>Object.assign({id:d.id},d.data()));rInf();msg('im','')}catch(e){msg('im','No se pudo cargar: '+em(e))}}
+g('admi').onclick=async()=>{g('cfg').hidden=true;g('inl').hidden=false;await loadInf()};g('iback').onclick=()=>{g('inl').hidden=true;g('cfg').hidden=false};g('if').onchange=rInf;g('ir').onclick=loadInf;
+g('icp').onclick=async()=>{const f=g('if').value,L=inf.filter(u=>f==='all'||u.estado===f);
+const t=L.map(u=>[(TP[u.tipo]||u.tipo).toUpperCase(),u.linea?'L'+u.linea+' PK '+u.pk:'sin posición',u.lat!=null?u.lat+','+u.lon:'',u.evento?'Aviso: '+u.evento:'',u.texto||'','('+(u.usuario||'')+', '+fmt(u.creado)+', Beta '+(u.beta||'')+', datos '+(u.datos||'')+')'].filter(Boolean).join(' | ')).join('\n');
+try{await navigator.clipboard.writeText(t||'(sin informes)');msg('im','Copiados '+L.length+' informes. Pégalos en el chat.',1)}catch(e){msg('im','No se pudo copiar automáticamente.')}};
+g('il').onclick=async ev=>{const b=ev.target.closest('button');if(!b)return;try{await db.collection('informes').doc(b.dataset.i).update({estado:b.dataset.e,revisado:firebase.firestore.FieldValue.serverTimestamp()});await loadInf()}catch(e){msg('im','No se pudo actualizar: '+em(e))}};
 g('out').onclick=async()=>{try{if(au)await au.signOut()}catch(e){}location.reload()};
 })();
 </script>

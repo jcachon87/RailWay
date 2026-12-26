@@ -10,6 +10,18 @@ service cloud.firestore {
       allow update: if esAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado','revisado']);
       allow delete: if esAdmin();
     }
+    match /informes/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.estado == 'nuevo'
+        && request.resource.data.tipo in ['mapa','dato','app','idea']
+        && request.resource.data.texto is string && request.resource.data.texto.size() <= 600
+        && request.resource.data.keys().hasOnly(['uid','usuario','tipo','texto','linea','pk','lat','lon','prec','vel','modo','sentido','evento','beta','datos','pantalla','creado','estado'])
+        && (esAdmin() || get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.estado == 'aprobado');
+      allow read: if esAdmin();
+      allow update: if esAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado','revisado']);
+      allow delete: if esAdmin();
+    }
     match /admins/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow write: if false;

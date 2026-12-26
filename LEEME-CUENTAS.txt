@@ -20,3 +20,8 @@ Notas
 - Sin conexión: tras un acceso correcto con red, el mismo usuario puede entrar sin red durante 7 días. Una cuenta denegada o revocada deja de entrar en cuanto el móvil se conecte.
 - La complejidad de la contraseña se exige en la app; las cuentas nuevas no entran hasta que tú las apruebes.
 - Cambia tu contraseña si la has compartido en algún sitio. No la escribas en archivos de configuración.
+
+Informes de problemas (botón de la bandera en la pantalla principal)
+- Cualquier usuario aprobado puede informar de un punto mal posicionado, un dato erróneo, un fallo de la app o una sugerencia. Se guarda con su línea, PK y posición GPS.
+- Para que funcione hay que publicar las reglas nuevas: Firestore Database > Reglas > pega TODO el contenido de firestore.rules (ahora incluye "informes") > Publicar.
+- El administrador los ve en Ajustes > "Informes de problemas": puede marcarlos como resueltos o descartados y copiarlos con el botón "Copiar" para revisarlos.
