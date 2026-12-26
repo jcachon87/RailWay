@@ -122,6 +122,24 @@ svg#map{aspect-ratio:3/2;height:auto}
 }
 #nv{margin:6px 0;padding:10px 14px;border-radius:14px;background:var(--card2);border:1px solid var(--acc);display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:14px}#nv button{padding:8px 12px;border-radius:10px;border:0;background:var(--acc);color:var(--on);font-weight:800;cursor:pointer;white-space:nowrap}
 .logo{border-radius:13%}.beta{display:table;margin:0 auto 10px;padding:3px 14px;border-radius:99px;background:#F8D000;color:#050506;font-weight:800;font-size:13px;line-height:1.4;letter-spacing:.12em;text-transform:uppercase}
+
+/* Aviso legal */
+#dis{display:flex;flex-direction:column}#dis[hidden]{display:none}
+#dis .box{margin:auto;width:100%;max-width:480px;text-align:center}
+#dis .alerta{display:flex;justify-content:center;margin:2px 0 6px;filter:drop-shadow(0 0 18px var(--glow))}#dis .alerta svg{width:46px;height:46px;aspect-ratio:auto;border:0;background:none;border-radius:0;box-shadow:none}
+#dis h1{font-size:32px;margin:2px 0 2px;text-transform:uppercase;letter-spacing:.03em}
+#dis .sub{display:inline-block;margin:0 0 16px;padding:4px 16px;border-radius:99px;background:var(--acc);color:var(--on);font-weight:800;font-size:13.5px;letter-spacing:.14em;text-transform:uppercase}
+#dis .pts{list-style:none;margin:0;padding:0;display:grid;gap:10px;text-align:left}
+#dis .pts li{display:flex;gap:12px;align-items:flex-start;padding:11px 13px;border-radius:16px;background:var(--card);border:1px solid var(--ln);border-left:4px solid var(--acc)}
+#dis .pts i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--acc);color:var(--on);display:flex;align-items:center;justify-content:center;font:italic 800 17px Barlow,sans-serif}
+#dis .pts b{display:block;font-size:16.5px;margin:1px 0 3px;text-transform:uppercase;letter-spacing:.03em}
+#dis .pts span{display:block;font-size:14px;line-height:1.36;color:var(--mut)}
+#dis .fin{margin:16px 0 4px;font-weight:700;font-size:15px}
+#dis .ck{justify-content:center;text-align:left;padding:14px;border-radius:16px;border:2px solid var(--acc);background:var(--card);animation:avisoPulso 1.8s ease-in-out infinite}
+#dis .ck:has(input:checked){animation:none;border-color:var(--grn)}
+@keyframes avisoPulso{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 6px var(--glow)}}
+@media (min-width:700px) and (min-height:560px){#dis .box{max-width:820px}#dis h1{font-size:44px}#dis .pts{grid-template-columns:1fr 1fr}#dis .pts span{font-size:16px}#dis .pts b{font-size:18px}}
+@media (prefers-reduced-motion:reduce){#dis .ck{animation:none}}
 </style>
 </head>
 <body>
@@ -151,14 +169,18 @@ svg#map{aspect-ratio:3/2;height:auto}
 <div class="bt"><button type="submit" id="rb">Enviar solicitud</button><button type="button" id="rback" class="alt">Volver</button></div>
 </form></div></div>
 <div id="dis" hidden role="dialog" aria-modal="true" aria-labelledby="dt"><div class="box">
-<div class="wm" style="text-align:center;margin:6px 0 12px">Rail<i>Way</i></div>
+<div class="wm" style="text-align:center;margin:0 0 10px">Rail<i>Way</i></div>
+<div class="alerta"><svg viewBox="0 0 64 64" width="54" height="54" aria-hidden="true"><path d="M32 6 61 57H3Z" fill="#F8D000" stroke="#F8D000" stroke-width="6" stroke-linejoin="round"/><rect x="29" y="22" width="6" height="19" rx="3" fill="#050506"/><circle cx="32" cy="48" r="3.6" fill="#050506"/></svg></div>
 <h1 id="dt">Aviso importante</h1>
-<div class="txt" id="dtxt">
-<p><b>Aplicación informativa y de apoyo.</b> No sustituye la documentación oficial y obligatoria que debe conocerse y llevarse en cabina. Prevalecen siempre esa documentación, la señalización y los sistemas de seguridad del tren.</p>
-<p>Los datos son automáticos y no están validados: pueden contener errores o estar desactualizados. El GPS, la detección de línea y los avisos pueden fallar.</p>
-<p>No la uses si te distrae de la conducción. El uso es bajo tu exclusiva responsabilidad; el autor no asume responsabilidad por los daños derivados.</p>
-</div>
-<label class="ck"><input id="dok" type="checkbox"><span>He leído y acepto este aviso.</span></label>
+<div class="sub">Lee antes de continuar</div>
+<ol class="pts" id="dtxt">
+<li><i>1</i><div><b>Aplicación no oficial</b><span>RailWay es una aplicación independiente y no oficial, de carácter exclusivamente informativo. No sustituye ni exime del conocimiento y cumplimiento de la documentación reglamentaria y operativa obligatoria para la conducción ferroviaria. Siempre prevalecerá la información, señalización e instrucciones oficiales.</span></div></li>
+<li><i>2</i><div><b>Datos no verificados</b><span>Los datos no están verificados ni validados por ningún organismo oficial y pueden contener errores, omisiones o estar desactualizados.</span></div></li>
+<li><i>3</i><div><b>Sin dispositivos en la conducción</b><span>La aplicación no promueve ni recomienda el uso de dispositivos electrónicos durante la conducción.</span></div></li>
+<li><i>4</i><div><b>Uso bajo tu responsabilidad</b><span>El uso es voluntario y bajo la exclusiva responsabilidad del usuario. El desarrollador no se responsabiliza de las decisiones, actuaciones o daños derivados del uso de la aplicación, dentro de los límites permitidos por la legislación vigente.</span></div></li>
+</ol>
+<p class="fin">Al continuar, aceptas íntegramente estas condiciones.</p>
+<label class="ck"><input id="dok" type="checkbox"><span>He leído y acepto el aviso legal y las condiciones de uso.</span></label>
 <div class="bt"><button id="dgps" disabled>Aceptar y usar GPS</button><button id="dsim" disabled>Aceptar y usar simulador</button></div>
 </div></div>
 <main id="app" hidden>
@@ -338,7 +360,7 @@ let wl=null;async function wake(){const el=$('awn');try{if(!$('awake').checked){
 addEventListener('resize',()=>{if(window.LD&&!$('app').hidden)draw(window.LD[0],window.LD[1])});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wake()});
 {const aw=LS('awake');if(aw!==null)$('awake').checked=aw==='1';$('awake').onchange=()=>{LS('awake',$('awake').checked?'1':'0');if($('awake').checked)wake();else if(wl){wl.release();wl=null;$('awn').textContent=''}}}
-$('lg2').innerHTML=$('dtxt').innerHTML;
+$('lg2').innerHTML=[...$('dtxt').querySelectorAll('li')].map(l=>'<p><b>'+l.querySelector('b').textContent+'.</b> '+l.querySelector('span').textContent+'</p>').join('');
 $('nvb').onclick=()=>location.reload();
 $('dok').onchange=()=>{$('dgps').disabled=$('dsim').disabled=!$('dok').checked};
 function enter(g){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){}wake();$('dis').remove();$('app').hidden=false;if(g)$('gps').onclick();else $('play').onclick();upd()}
@@ -349,7 +371,7 @@ pick();sync();upd();
 </script>
 <script>
 (()=>{
-const BETA='0.1';
+const BETA='0.2';
 const CFGM=()=>!window.CAB_CONFIG?'No se ha cargado config.js (el móvil tiene una copia antigua). Borra los datos del sitio y recarga.':'config.js está cargado pero sin los datos de Firebase (apiKey vacía).';
 const C=window.CAB_CONFIG||{},F=C.firebase||{},g=id=>document.getElementById(id),
 esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
