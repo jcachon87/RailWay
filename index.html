@@ -165,6 +165,11 @@ svg#map{aspect-ratio:3/2;height:auto}
 .mctl button[hidden]{display:none}
 .zn.tun{stroke:var(--tu);stroke-width:9;opacity:1;stroke-linecap:butt}.zn.rp{stroke-width:2.6;opacity:1;stroke-linecap:butt}.rpa{stroke:#ffc02e}.rpb{stroke:#ff7a1a}.rpc{stroke:#ff3b30}
 svg text.lr{font-size:10.5px;font-weight:700;fill:#ff9a3c}
+#mkb{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:30;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:11px 14px;border-radius:14px;background:linear-gradient(90deg,#ff2d8a,#c2185b);color:#fff;font:italic 800 17px Barlow,sans-serif;box-shadow:0 8px 28px rgba(255,45,138,.4)}#mkb[hidden]{display:none}#mkb button{background:rgba(0,0,0,.28);color:#fff;border:0;border-radius:10px;padding:8px 12px;font:inherit;font-size:15px}
+.mk circle{fill:#ff2d8a;stroke:#fff;stroke-width:2}.mk .rg{fill:none;stroke:#ff2d8a;stroke-width:2;opacity:.7}
+@media(min-height:521px){body.drv .sign{width:140px;height:140px}body.drv .sign .num{font-size:72px}body.drv .kv .num{font-size:46px!important}body.drv .ch{min-width:50px;height:50px;font-size:27px}body.drv #ev .t{font-size:19px!important}body.drv #ev .t small{font-size:14px!important}body.drv #ev .d{font-size:32px!important}body.drv #al{font-size:26px!important}}
+@media(min-height:521px) and (min-width:700px){body.drv .sign{width:190px;height:190px}body.drv .sign .num{font-size:100px}body.drv .kv .num{font-size:74px!important}body.drv .ch{min-width:64px;height:64px;font-size:36px}body.drv #ev .t{font-size:25px!important}body.drv #ev .t small{font-size:18px!important}body.drv #ev .d{font-size:44px!important}}
+body.drv #rep,body.drv #gear{opacity:.35}
 .zn.tun2{stroke:var(--card);stroke-width:2.4;stroke-dasharray:5 4;opacity:1;stroke-linecap:butt}
 svg circle.pkd{fill:var(--mut);stroke:none}svg circle.stm{fill:var(--mut);stroke:var(--card);stroke-width:1.5}
 svg rect.stn{fill:#fff;stroke:#000;stroke-width:1.8}
@@ -215,6 +220,7 @@ svg text.lbl{font-size:11.5px;font-weight:700;fill:var(--tx)}svg text.lm{font-si
 </div></div>
 <main id="app" hidden>
 <div id="al" hidden></div>
+<div id="mkb" hidden><span>Toca en el mapa el punto del problema</span><button id="mkc" type="button">Cancelar</button></div>
 <div id="nv" hidden role="status"><span>Hay una versión nueva de RailWay. Se usará la próxima vez que abras la app.</span><button id="nvb">Actualizar ahora</button></div>
 <div id="home">
 <header><div><b id="ln">Sin línea</b><br><span id="sen">–</span></div><div class="hb"><button id="rep" class="gear" aria-label="Informar de un problema">⚑</button><button id="gear" class="gear" aria-label="Ajustes">⚙</button></div></header>
@@ -240,6 +246,7 @@ svg text.lbl{font-size:11.5px;font-weight:700;fill:var(--tx)}svg text.lm{font-si
 <button type="button" class="mn" data-p="avisos"><i>🔔</i><span><b>Avisos</b><small>Distancias, sonido, LTV y lluvia</small></span><em>›</em></button>
 <button type="button" class="mn" data-p="mapa"><i>🗺️</i><span><b>Mapa y pantalla</b><small>PK, estaciones, rampa, tema</small></span><em>›</em></button>
 <button type="button" class="mn" data-p="pos"><i>📍</i><span><b>Posición y simulador</b><small>GPS, línea, sentido, simulación</small></span><em>›</em></button>
+<button type="button" class="mn" data-p="rec"><i>⏺️</i><span><b>Grabar recorrido</b><small id="mn-rec">Registro GPS exportable</small></span><em>›</em></button>
 <button type="button" class="mn" data-p="cuenta"><i>👤</i><span><b>Cuenta</b><small id="mn-cuenta">Sesión y email</small></span><em>›</em></button>
 <button type="button" class="mn" id="hadm" data-p="admin" hidden><i>🛡️</i><span><b>Administración</b><small>Usuarios e informes de problemas</small></span><em id="hadmn" class="bdg" hidden></em><em>›</em></button>
 <button type="button" class="mn" data-p="datos"><i>🔄</i><span><b>Datos y versión</b><small id="mn-datos">Actualizar datos</small></span><em>›</em></button>
@@ -251,11 +258,16 @@ svg text.lbl{font-size:11.5px;font-weight:700;fill:var(--tx)}svg text.lm{font-si
 <div class="seg" id="ty" role="group" aria-label="Tipo de tren"><button data-t="0" aria-pressed="true">N</button><button data-t="1" aria-pressed="false">A</button><button data-t="2" aria-pressed="false">B</button></div>
 <div class="row"><label for="tv">Velocidad máxima del tren</label><select id="tv"></select></div>
 <p class="note" style="margin:2px 2px 10px;color:var(--mut);font-size:13px">Los avisos y límites por encima de esta velocidad no se muestran.</p>
+<div class="row"><label for="tlen">Longitud del tren (m)</label><input id="tlen" type="number" min="0" max="1000" step="10" value="0" style="width:110px"></div>
+<p class="note" style="margin:2px 2px 10px;color:var(--mut);font-size:13px">Una limitación termina cuando pasa la cola: el fin de las LTV y las subidas de velocidad se retrasan esa distancia. 0 = solo cuenta la cabeza.</p>
 </section>
 <section class="sp" data-p="avisos" data-t="Avisos" hidden>
 <h2>Distancia de los avisos</h2>
 <div class="row"><label for="a1">Aviso 1 (m)</label><input id="a1" type="number" value="500" min="50" step="50"><label for="a2">Aviso 2 (m)</label><input id="a2" type="number" value="150" min="20" step="10"></div>
 <div class="row"><label><input id="snd" type="checkbox" checked> Sonido</label><label><input id="vib" type="checkbox" checked> Vibración</label></div>
+<h2>Exceso de velocidad</h2>
+<div class="row"><label><input id="ovon" type="checkbox" checked> Avisar si supero la velocidad máxima</label></div>
+<div class="row"><label for="ovm">Margen permitido</label><select id="ovm"><option value="0">0 km/h</option><option value="2">2 km/h</option><option value="3">3 km/h</option><option value="5" selected>5 km/h</option><option value="10">10 km/h</option></select></div>
 <h2>Limitaciones</h2>
 <div class="row"><label for="vs">Vía (LTV)</label><select id="vs"><option value="t">Todas (más restrictivo)</option><option value="I">Vía I</option><option value="II">Vía II</option></select><label><input id="lton" type="checkbox" checked> Aplicar LTV</label></div>
 <div class="row"><label><input id="llon" type="checkbox"> Avisar limitaciones por alerta de lluvia (ICL mensual)</label></div>
@@ -267,6 +279,9 @@ svg text.lbl{font-size:11.5px;font-weight:700;fill:var(--tx)}svg text.lm{font-si
 <div class="row"><label><input id="mrpon" type="checkbox" checked> Mostrar la rampa característica (‰) en el mapa</label></div>
 <h2>Leyenda del mapa</h2>
 <p class="lg"><span><i style="background:var(--red)"></i>Bajada</span><span><i style="background:var(--org)"></i>Bajada CSV</span><span><i style="background:var(--grn)"></i>Subida</span><span><i style="background:var(--yel)"></i>LTV</span><span><i style="background:var(--cn)"></i>Canal</span><span><i style="background:var(--tu)"></i>Túnel</span><span><i style="background:var(--zn)"></i>Zona neutra</span><span><i style="background:var(--tv)"></i>Tensión</span></p>
+<h2>Modo conducción</h2>
+<div class="row"><label for="dm">Modo conducción</label><select id="dm"><option value="a">Automático (en marcha)</option><option value="on">Siempre activado</option><option value="off">Desactivado</option></select></div>
+<p class="note" style="margin:2px 2px 10px;color:var(--mut);font-size:13px">En marcha (más de 5 km/h) la letra se agranda y se bloquean los ajustes y los informes. Para abrirlos con el tren en movimiento, mantén pulsado el botón 2 segundos.</p>
 <h2>Pantalla</h2>
 <div class="row"><label for="th">Tema</label><select id="th"><option value="a">Automático</option><option value="light">Claro</option><option value="dark">Oscuro</option></select><span id="thn" style="color:var(--mut);font-size:13px"></span></div>
 <div class="row"><label><input id="awake" type="checkbox" checked> Mantener la pantalla encendida</label><span id="awn" style="color:var(--mut);font-size:13px"></span></div>
@@ -279,6 +294,12 @@ svg text.lbl{font-size:11.5px;font-weight:700;fill:var(--tx)}svg text.lm{font-si
 <h2>Simulador</h2>
 <div class="row"><label for="sv">Velocidad simulada: <b id="svv">100</b> km/h</label><input id="sv" type="range" min="0" max="200" step="5" value="100"></div>
 <div class="row"><label for="sm">Rapidez</label><select id="sm"><option value="1">×1</option><option value="5">×5</option><option value="20">×20</option></select><label for="pkin">Ir al PK</label><input id="pkin" type="number" step="0.1" min="0" max="999" value="0"><button id="go">Ir</button></div>
+</section>
+<section class="sp" data-p="rec" data-t="Grabar recorrido" hidden>
+<p class="note" style="margin:6px 2px 10px;color:var(--mut);font-size:14px">Guarda en este dispositivo, cada segundo, tu posición, velocidad, línea, PK y los avisos. Después puedes descargarlo (CSV) para revisar dónde falló una detección o un PK.</p>
+<div class="row"><button id="recb">● Empezar a grabar</button></div>
+<p id="recs" class="foot"></p>
+<div class="row"><button id="recdl">Descargar CSV</button><button id="recsh">Compartir</button><button id="recx">Borrar</button></div>
 </section>
 <section class="sp" data-p="cuenta" data-t="Cuenta" hidden>
 <div class="row"><span id="who"></span><button id="out">Cerrar sesión</button></div>
@@ -312,6 +333,7 @@ svg text.lbl{font-size:11.5px;font-weight:700;fill:var(--tx)}svg text.lm{font-si
 </div>
 <label id="inevl" for="inev" hidden>¿Cuál? (próximos avisos)</label><select id="inev" hidden></select>
 <label for="intx">Detalle</label><textarea id="intx" maxlength="500" rows="4" placeholder="Ej.: el túnel empieza unos 300 m antes / esta limitación ya no está"></textarea>
+<div class="row"><button id="inmk" type="button" class="alt">📍 Marcar el punto en el mapa</button></div><p id="inmt" class="infs"></p>
 <label class="ck"><input id="ingps" type="checkbox" checked><span>Incluir mi posición GPS, la línea y el PK, para localizar el fallo.</span></label>
 <p id="inm" class="msg"></p>
 <div class="bt"><button id="insn" type="button">Enviar</button><button id="incn" class="alt" type="button">Cancelar</button></div>
@@ -366,19 +388,20 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!dChk||D
 function ltvOn(l,now){if(ageH()<=48&&l.fin){const m=l.fin.match(/(\d+)\/(\d+)\/(\d+)(?:\s+(\d+)\.(\d+))?/);if(m&&now>new Date(+m[3],+m[2]-1,+m[1],+(m[4]||23),+(m[5]||59)))return false}
 if(l.hor){const m=l.hor.match(/(\d+)\.(\d+)-(\d+)\.(\d+)/);if(m){const a=+m[1]*60+ +m[2],b=+m[3]*60+ +m[4],t=now.getHours()*60+now.getMinutes(),w=a<=b?(t>=a&&t<b):(t>=a||t<b);if(!w)return false;if(l.dias){const wd=(a>b&&t<b)?(now.getDay()+6)%7:now.getDay();if(!l.dias.includes(dayL(wd)))return false}}}
 return true}
-let ti=+(LS('tt')||0),VT=Math.max(30,Math.min(200,+(LS('tv')||100)||100)),s=1,mode='sim',run=false,v=100,d=0,off=0,cur=LN[0],prevD=null,fired=new Set(),forced=null,ac=null,lastFix=0,candN=0,estim=false,wid=null,alT,lsn=null;
+let ti=+(LS('tt')||0),VT=Math.max(30,Math.min(200,+(LS('tv')||100)||100)),LT=Math.max(0,Math.min(1000,+(LS('tl')||0)||0)),s=1,mode='sim',run=false,v=100,d=0,off=0,cur=LN[0],prevD=null,fired=new Set(),forced=null,ac=null,lastFix=0,candN=0,estim=false,wid=null,alT,lsn=null;
 const viaOk=x=>{const w=$('vs').value;if(x.via==='I (impar)')return s>0;if(x.via==='P (par)')return s<0;return w==='t'||(x.via!=='I'&&x.via!=='II')||x.via===w};
 const rowAt=(r,d)=>{let lo=0,hi=r.length-1;while(lo<=hi){const m=(lo+hi)>>1;if(d<r[m][0])hi=m-1;else if(d>r[m][1])lo=m+1;else return m}return Math.max(0,Math.min(r.length-1,hi))};
 function d2pk(l,d){const M=l.M;let lo=0,hi=M.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(M[m][0]<=d)lo=m;else hi=m-1}const a=M[lo],b=M[Math.min(lo+1,M.length-1)];return a[2]===b[2]&&b[0]>a[0]?a[1]+(d-a[0])*(b[1]-a[1])/(b[0]-a[0]):a[1]}
 function pk2d(l,pk){const M=l.M;let best=null;for(let i=0;i<M.length-1;i++){const a=M[i],b=M[i+1];if(a[2]===b[2]&&b[1]!==a[1]&&pk>=Math.min(a[1],b[1])&&pk<=Math.max(a[1],b[1]))return a[0]+(pk-a[1])*(b[0]-a[0])/(b[1]-a[1])}for(const m of M)if(!best||Math.abs(m[1]-pk)<Math.abs(best[1]-pk))best=m;return best[0]}
 function proj(l,x,y){let b=1e9,bi=0,bt=0;const X=l.TX,Y=l.TY;for(let i=0;i<X.length-1;i++){const ex=X[i+1]-X[i],ey=Y[i+1]-Y[i],q=ex*ex+ey*ey;let t=q?((x-X[i])*ex+(y-Y[i])*ey)/q:0;t=t<0?0:t>1?1:t;const dx=x-X[i]-t*ex,dy=y-Y[i]-t*ey,h=dx*dx+dy*dy;if(h<b){b=h;bi=i;bt=t}}return{d:l.t[bi][2]+bt*(l.t[bi+1][2]-l.t[bi][2]),off:Math.sqrt(b)}}
 function posAt(l,d){d=Math.max(0,Math.min(l.len,d));let lo=0,hi=l.t.length-2;while(lo<hi){const m=(lo+hi+1)>>1;if(l.t[m][2]<=d)lo=m;else hi=m-1}const a=l.t[lo],b=l.t[lo+1],t=b[2]>a[2]?(d-a[2])/(b[2]-a[2]):0;return{lon:a[0]+t*(b[0]-a[0]),lat:a[1]+t*(b[1]-a[1]),i:lo}}
-const ltvAt=(l,d)=>$('lton').checked?l.L.filter(x=>d>=x.lo&&d<=x.hi&&viaOk(x)&&ltvOn(x,new Date())):[];
+const ltvAt=(l,d,sg=s)=>{if(!$('lton').checked)return[];const t=d-sg*LT/1000,a=Math.min(d,t),b=Math.max(d,t),n=new Date();return l.L.filter(x=>b>=x.lo&&a<=x.hi&&viaOk(x)&&ltvOn(x,n))};
+const pmin=(P,x0,x1)=>{const i=rowAt(P,Math.min(x0,x1)),j=rowAt(P,Math.max(x0,x1));let m=1e9;for(let k=i;k<=j;k++){const q=Math.min(P[k][2+ti]||0,VT);if(q>0&&q<m)m=q}return m===1e9?Math.min(P[rowAt(P,x1)][2+ti]||0,VT):m};
 const cp=x=>Math.min(x,VT);
 function evs(l,d,sg){const o=[],now=new Date(),LIM=40,sn=sg>0?'Impar':'Par',P=l.P[sn]||l.P.Impar||l.P.Par,R=l.R[sn]||l.R.Impar||l.R.Par||[[0,l.len,'–']],A=x=>(x-d)*sg;
-for(let k=rowAt(P,d)+sg;k>=0&&k<P.length;k+=sg){const a=cp(P[k-sg][2+ti]),b=cp(P[k][2+ti]),bd=sg>0?P[k][0]:P[k][1],ds=A(bd);if(ds>LIM)break;if(ds<0||a===b||!a||!b)continue;if(Math.min(1e9,...ltvAt(l,bd).map(x=>x.v))<=Math.min(a,b))continue;o.push({k:'v',up:b>a,a,b,bd,ds,csv:b<a&&!!(P[k][5]&(1<<ti))})}
+const sh=sg*LT/1000;for(let k=rowAt(P,d-sh)+sg;k>=0&&k<P.length;k+=sg){const a=cp(P[k-sg][2+ti]);let b=cp(P[k][2+ti]);const bd0=sg>0?P[k][0]:P[k][1];if(A(bd0)>LIM)break;let bd=bd0,up=b>a;if(up&&LT>0){bd=bd0+sh;b=Math.min(b,pmin(P,bd0+sg*1e-6,bd));up=b>a}const ds=A(bd);if(ds<0||a===b||!a||!b)continue;if(!up&&bd!==bd0)continue;if(Math.min(1e9,...ltvAt(l,bd,sg).map(x=>x.v))<=Math.min(a,b))continue;o.push({k:'v',up,a,b,bd,ds,csv:b<a&&!!(P[k][5]&(1<<ti))})}
 for(let k=rowAt(R,d)+sg;k>=0&&k<R.length;k+=sg){const bd=sg>0?R[k][0]:R[k][1],ds=A(bd);if(ds>LIM)break;if(ds<0||R[k][2]===R[k-sg][2])continue;o.push({k:'r',a:R[k-sg][2],b:R[k][2],bd,ds})}
-if($('lton').checked)l.L.forEach(x=>{if(!viaOk(x)||!ltvOn(x,now))return;const en=sg>0?x.lo:x.hi,ex=sg>0?x.hi:x.lo,de=A(en),dx=A(ex);if(dx<0||de>LIM)return;if(de>=0){const base=cp(P[rowAt(P,en)][2+ti]),xv=cp(x.v);if(xv<base)o.push({k:'l',a:base,b:xv,bd:en,ds:de,ltv:x})}else{const xv=cp(x.v),base=cp(P[rowAt(P,ex)][2+ti]);if(xv<base)o.push({k:'l',end:1,up:1,a:xv,b:base,bd:ex,ds:dx,ltv:x})}});
+if($('lton').checked)l.L.forEach(x=>{if(!viaOk(x)||!ltvOn(x,now))return;const en=sg>0?x.lo:x.hi,ex=sg>0?x.hi:x.lo,ex2=ex+sh,de=A(en),dx=A(ex2);if(dx<0||de>LIM)return;if(de>=0){const base=cp(P[rowAt(P,en)][2+ti]),xv=cp(x.v);if(xv<base)o.push({k:'l',a:base,b:xv,bd:en,ds:de,ltv:x})}else{const xv=cp(x.v),base=pmin(P,ex,ex2);if(xv<base)o.push({k:'l',end:1,up:1,a:xv,b:base,bd:ex2,ds:dx,ltv:x})}});
 l.TU.forEach(x=>{const en=sg>0?x[0]:x[1],ex=sg>0?x[1]:x[0],de=A(en),dx=A(ex);if(dx<0||de>LIM)return;o.push(de>=0?{k:'t',bd:en,ds:de,tu:x}:{k:'t',inside:1,bd:ex,ds:dx,tu:x})});
 if($('llon').checked)(l.LL||[]).forEach(x=>{if(x[2]>=VT||!viaOk({via:x[3]}))return;const en=sg>0?x[0]:x[1],ex=sg>0?x[1]:x[0],de=A(en),dx=A(ex);if(dx<0||de>LIM)return;if(de>=0)o.push({k:'q',bd:en,ds:de,q:x})});
 l.NZ.forEach(x=>{const de=A(sg>0?x[0]:x[1]);if(de>=0&&de<=LIM)o.push({k:'n',bd:sg>0?x[0]:x[1],ds:de,tipo:x[2],txt:x[3]})});
@@ -395,8 +418,18 @@ default:return['k','⚡','Cambio de tensión',e.txt]}}
 const avisa=e=>!(e.k==='v'&&e.up)&&!e.end&&!e.inside&&!(e.k==='n'&&e.tipo==='no activada');
 function beep(l){if($('snd').checked)try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();for(let n=0;n<l;n++){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=l===2?1100:760;g.gain.value=.25;o.connect(g);g.connect(ac.destination);o.start(ac.currentTime+n*.28);o.stop(ac.currentTime+n*.28+.16)}}catch(e){}
 if($('vib').checked)try{navigator.vibrate&&navigator.vibrate(l===2?[200,100,200]:[250])}catch(e){}}
-function alerta(e,lv,ds){const[,,t,sb]=desc(e),b=$('al');b.hidden=false;b.className=lv===2?'l2':'';b.textContent=(lv===2?'¡Ya! ':'')+'En '+fd(ds)+': '+t+(e.k==='t'?' · '+sb:'');beep(lv);clearTimeout(alT);alT=setTimeout(()=>b.hidden=true,9000)}
+function alerta(e,lv,ds){const[,,t,sb]=desc(e),b=$('al');b.hidden=false;b.className=lv===2?'l2':'';b.textContent=(lv===2?'¡Ya! ':'')+'En '+fd(ds)+': '+t+(e.k==='t'?' · '+sb:'');beep(lv);rec('AVISO '+t+' en '+fd(ds));clearTimeout(alT);alT=setTimeout(()=>b.hidden=true,9000)}
 const rpRows=(l,sn)=>(l.RP&&(l.RP[sn]||l.RP.Impar||l.RP.Par))||[],rpAt=(l,sn,x)=>{const r=rpRows(l,sn).find(q=>x>=q[0]&&x<=q[1]);return r?r[2]:null};
+let ovT=0,ovL=0;
+function ov(v,vm){if(!$('ovon').checked||!(vm>0)||(mode==='sim'&&!run)||(mode==='gps'&&Date.now()-lastFix>5000)){ovT=0;return}const m=+$('ovm').value;if(v>vm+m){const n=Date.now();if(!ovT)ovT=n;if(n-ovT>=2000&&n-ovL>=10000){ovL=n;const b=$('al');b.hidden=false;b.className='l2';b.textContent='¡Exceso! '+Math.round(v)+' km/h · máx. '+vm;beep(2);rec('EXCESO '+Math.round(v)+'/'+vm);clearTimeout(alT);alT=setTimeout(()=>b.hidden=true,6000)}}else ovT=0}
+let drv=false,drvA=0,drvB=0,drvU=0;window.DRV=false;
+function drvUpd(){const dm=$('dm').value,n=Date.now(),mv=mode==='sim'?(run?v:0):(n-lastFix>10000?0:v);let on=drv;
+if(dm==='off')on=false;else if(dm==='on')on=true;else{if(mv>5){drvB=0;if(!drvA)drvA=n;if(n-drvA>=3000)on=true}else{drvA=0;if(mv<1){if(!drvB)drvB=n;if(n-drvB>=5000)on=false}else drvB=0}}
+if(n<drvU)on=false;
+if(on!==drv){drv=on;window.DRV=on;document.body.classList.toggle('drv',on);if(on){['cfg','inf','adm','inl'].forEach(i=>{const e=$(i);if(e)e.hidden=true});$('home').hidden=false;window.MKM=false;$('mkb').hidden=true;upd()}}}
+setInterval(drvUpd,500);
+const lockMsg=()=>{const b=$('al');b.hidden=false;b.className='';b.textContent='Bloqueado en marcha · mantén pulsado 2 s para abrir';clearTimeout(alT);alT=setTimeout(()=>b.hidden=true,3500)};
+for(const id of['gear','rep']){let h=null;const b=$(id);b.addEventListener('pointerdown',()=>{if(!drv)return;h=setTimeout(()=>{drvU=Date.now()+90000;drvUpd()},1800)});for(const ev of['pointerup','pointerleave','pointercancel'])b.addEventListener(ev,()=>{clearTimeout(h)});b.addEventListener('click',e=>{if(drv){e.stopImmediatePropagation();e.preventDefault();lockMsg()}},true)}
 const TS=[];let TR=0;
 function tnd(v){const n=performance.now(),vt=$('vt');if(TS.length&&n-TS[TS.length-1][0]>5000)TS.length=0;
 if(!TS.length||n-TS[TS.length-1][0]>=500)TS.push([n,v]);while(TS.length&&n-TS[0][0]>4500)TS.shift();
@@ -404,10 +437,10 @@ let sl=0;if(TS.length>=3&&TS[TS.length-1][0]-TS[0][0]>=2000){const t0=TS[0][0],m
 if(sl>.3)TR=1;else if(sl<-.3)TR=-1;else if(TR>0?sl<.12:sl>-.12)TR=0;
 if(v<.5&&TR<0)TR=0;vt.textContent=TR>0?'▲':TR<0?'▼':'';vt.className='vt'+(TR>0?' u':TR<0?' d':'')}
 function upd(){const l=cur;
-if(!l){$('ln').textContent='Sin línea';$('sen').textContent='–';$('vm').textContent='–';$('vc').textContent=Math.round(v);tnd(v);$("rmp").textContent='–';$('pk').textContent='–';$('cn').textContent='–';$('st').textContent=mode==='gps'?'Fuera de las líneas cargadas':'–';$('lt').className='lt';$('ev').innerHTML='';$('map').innerHTML='';return}
-const sn=s>0?'Impar':'Par',P=l.P[sn]||l.P.Impar||l.P.Par,R=l.R[sn]||l.R.Impar||l.R.Par||[[0,l.len,'–']],pk=d2pk(l,d),cvm=cp(P[rowAt(P,d)][2+ti]),al=ltvAt(l,d),lim=al.filter(x=>x.v<cvm).sort((a,b)=>a.v-b.v)[0],vm=lim?lim.v:cvm,ca=R[rowAt(R,d)][2],tin=l.TU.find(x=>d>=x[0]&&d<=x[1]);
-$('ln').textContent='L'+l.id+' · '+l.name+(l.estado==='Usable'?'':' · aproximada');$('sen').textContent=(s>0?'Impar →':'Par ←')+(forced===null?' (auto)':'')+' · tipo '+VT+' '+'NAB'[ti];
-{const rr=rpAt(l,sn,d);$("rmp").innerHTML=rr==null?'–':rr+'<span class="un">‰</span>'}$('pk').textContent=f1(pk);$('vm').textContent=vm;$('vc').textContent=Math.round(v);$('vc').className='num'+(v>vm+2?' over':'');tnd(v);$('cn').textContent=ca;
+if(!l){$('ln').textContent='Sin línea';$('sen').textContent='–';$('vm').textContent='–';$('vc').textContent=Math.round(v);tnd(v);VMX='';$("rmp").textContent='–';$('pk').textContent='–';$('cn').textContent='–';$('st').textContent=mode==='gps'?'Fuera de las líneas cargadas':'–';$('lt').className='lt';$('ev').innerHTML='';$('map').innerHTML='';return}
+const sn=s>0?'Impar':'Par',P=l.P[sn]||l.P.Impar||l.P.Par,R=l.R[sn]||l.R.Impar||l.R.Par||[[0,l.len,'–']],pk=d2pk(l,d),cvm=pmin(P,d-s*LT/1000,d),al=ltvAt(l,d),lim=al.filter(x=>x.v<cvm).sort((a,b)=>a.v-b.v)[0],vm=lim?lim.v:cvm,ca=R[rowAt(R,d)][2],tin=l.TU.find(x=>d>=x[0]&&d<=x[1]);
+$('ln').textContent='L'+l.id+' · '+l.name+(l.estado==='Usable'?'':' · aproximada');$('sen').textContent=(s>0?'Impar →':'Par ←')+(forced===null?' (auto)':'')+' · tipo '+VT+' '+'NAB'[ti]+(REC?' · ● REC':'');
+{const rr=rpAt(l,sn,d);$("rmp").innerHTML=rr==null?'–':rr+'<span class="un">‰</span>'}$('pk').textContent=f1(pk);$('vm').textContent=vm;$('vc').textContent=Math.round(v);$('vc').className='num'+(v>vm+2?' over':'');tnd(v);VMX=vm;ov(v,vm);$('cn').textContent=ca;
 $('st').textContent=tin?'En túnel «'+tin[3]+'»: salida en '+fd(s>0?tin[1]-d:d-tin[0])+(estim?' (estimado)':''):mode==='gps'?(off>0.4?'Fuera de la traza ('+f1(off)+' km)':'GPS · a '+Math.round(off*1000)+' m de la vía'):(run?'Marcha simulada':'Simulador en pausa');
 const lt=$('lt'),ag=ageH(),lo=$('lton').checked&&vg&&(lim||ag>24);lt.className='lt'+(lo?' on':'')+(ag>48?' bad':'');
 lt.innerHTML=lo?'LTV: documento del '+D.lv+(ag>48?' <span class="rd">· CADUCADO (hace '+Math.floor(ag/24)+' días). Solo demostración.</span>':ag>24?' <b>· falta el documento de hoy</b>':'')+(lim?'<br><b>LTV activa '+lim.v+' km/h</b> · vía '+lim.via+' · '+lim.mot.toLowerCase()+(al.length>1?' · +'+(al.length-1)+' más':'')+(lim.csv?' · CSV':'')+(lim.cab?' · solo vehículo de cabeza':'')+(lim.obs?'<br><small>'+lim.obs+'</small>':''):''):'';
@@ -419,7 +452,7 @@ const esq=u=>String(u).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 let Z=Math.max(.15,Math.min(8,+(LS('mz')||1)||1)),PX=0,PY=0,free=false,tUser=0;
 function draw(l,E){const mp=$("map"),bw=mp.clientWidth,bh=mp.clientHeight,H=bh>560?360:240,W=bw>0&&bh>0?Math.max(H,Math.min(900,Math.round(H*bw/bh))):360;if(mp.getAttribute("viewBox")!=="0 0 "+W+" "+H)mp.setAttribute("viewBox","0 0 "+W+" "+H);window.LD=[l,E];window.MV={W,H,bw,bh};
 if(free&&Date.now()-tUser>15000){PX=PY=0;free=false;$('mrec').hidden=true}
-const S=34*Z,cx=W/2+PX,cy=H*.79+PY,pos=posAt(l,d),a=l.t[pos.i],b=l.t[pos.i+1],br=Math.atan2((b[0]-a[0])*KX*s,(b[1]-a[1])*KY*s),c=Math.cos(br),n=Math.sin(br),px=pos.lon*KX,py=pos.lat*KY,
+const S=34*Z,cx=W/2+PX,cy=H*.79+PY,pos=posAt(l,d),a=l.t[pos.i],b=l.t[pos.i+1],br=Math.atan2((b[0]-a[0])*KX*s,(b[1]-a[1])*KY*s),c=Math.cos(br),n=Math.sin(br),px=pos.lon*KX,py=pos.lat*KY;window.MT={cx,cy,S,c,n,px,py};const 
 Rk=(Math.hypot(W,H)*.5+Math.hypot(PX,PY)+H*.3)/S+.3,
 tr=(lo,la)=>{const dx=lo*KX-px,dy=la*KY-py;return[cx+(dx*c-dy*n)*S,cy-(dx*n+dy*c)*S]},P_=(lo,la)=>tr(lo,la).map(v=>v.toFixed(1)).join(','),q=x=>{const r=posAt(l,x);return P_(r.lon,r.lat)},
 at=x=>{const r=posAt(l,x);return tr(r.lon,r.lat)};
@@ -447,6 +480,7 @@ for(let k=Math.ceil(lo/stp-1e-9);k<=Math.floor(hi/stp+1e-9)&&k<400+Math.ceil(lo/
 pl+='<circle class="pkd" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2.6"/>'+lab(p[0]+6,p[1]+3,stp<1?f1(pk):String(Math.round(pk)),'pkt',p[0]>W*.62?'e':'s')}}
 let rl='';for(const r of rpl){const a0=Math.max(r[0],d-Rk),a1=Math.min(r[1],d+Rk);let bp=null,bs=1e9;for(let f=.1;f<=.91;f+=.2){const p=at(a0+(a1-a0)*f);if(p[0]<8||p[0]>W-34||p[1]<8||p[1]>H-8)continue;const sc=Math.hypot(p[0]-W/2,p[1]-H/2);if(sc<bs){bs=sc;bp=p}}if(bp)rl+=lab(bp[0]+7,bp[1]-4,'↗'+r[2]+'‰','lbl lr','s')}
 E.forEach(e=>{const r=posAt(l,e.bd),[x,y]=tr(r.lon,r.lat);if(x>0&&x<W&&y>0&&y<H)h+='<circle class="ev-'+desc(e)[0]+'" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="9"/>'});
+if(window.MK){const[mx,my]=tr(MK.lon,MK.lat);if(mx>-20&&mx<W+20&&my>-20&&my<H+20)h+='<g class="mk"><circle class="rg" cx="'+mx.toFixed(1)+'" cy="'+my.toFixed(1)+'" r="13"/><circle cx="'+mx.toFixed(1)+'" cy="'+my.toFixed(1)+'" r="5"/></g>'}
 h+=pl+sm+sl+tl+rl;
 h+='<path class="me" d="M'+cx.toFixed(1)+' '+(cy-16).toFixed(1)+'L'+(cx+11).toFixed(1)+' '+(cy+10).toFixed(1)+'L'+cx.toFixed(1)+' '+(cy+4).toFixed(1)+'L'+(cx-11).toFixed(1)+' '+(cy+10).toFixed(1)+'Z"/>';$('map').innerHTML=h}
 /* gestos: arrastrar, pellizcar, rueda, botones */
@@ -455,12 +489,13 @@ const rd=()=>requestAnimationFrame(()=>{if(window.LD)draw(window.LD[0],window.LD
 const mark=()=>{free=true;tUser=Date.now();$('mrec').hidden=false};
 const setZ=(nz,mx,my)=>{const V=window.MV;if(!V)return;nz=Math.max(.15,Math.min(8,nz));const k=nz/Z,ax=V.W/2+PX,ay=V.H*.79+PY;PX=mx+(ax-mx)*k-V.W/2;PY=my+(ay-my)*k-V.H*.79;Z=nz;LS('mz',Z.toFixed(3));mark()};
 const pt=e=>{const r=m.getBoundingClientRect(),V=window.MV;return[(e.clientX-r.left)*V.W/r.width,(e.clientY-r.top)*V.H/r.height]};
-m.addEventListener('pointerdown',e=>{if(!window.MV)return;try{m.setPointerCapture(e.pointerId)}catch(x){}ptr.set(e.pointerId,pt(e));lastD=0;lastM=null});
+let tapS=null;
+m.addEventListener('pointerdown',e=>{if(!window.MV)return;try{m.setPointerCapture(e.pointerId)}catch(x){}ptr.set(e.pointerId,pt(e));lastD=0;lastM=null;tapS=ptr.size===1?{t:Date.now(),x:e.clientX,y:e.clientY}:null});
 m.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId)||!window.MV)return;const p=pt(e),o=ptr.get(e.pointerId);ptr.set(e.pointerId,p);
 if(ptr.size===1){PX+=p[0]-o[0];PY+=p[1]-o[1];mark();rd()}
 else if(ptr.size===2){const ps=[...ptr.values()],dist=Math.hypot(ps[0][0]-ps[1][0],ps[0][1]-ps[1][1]),mx=(ps[0][0]+ps[1][0])/2,my=(ps[0][1]+ps[1][1])/2;
 if(lastM){PX+=mx-lastM[0];PY+=my-lastM[1]}if(lastD&&dist>0)setZ(Z*dist/lastD,mx,my);lastD=dist;lastM=[mx,my];mark();rd()}});
-const up=e=>{ptr.delete(e.pointerId);lastD=0;lastM=null};m.addEventListener('pointerup',up);m.addEventListener('pointercancel',up);
+const up=e=>{const was=tapS&&ptr.size===1&&e.type==='pointerup';if(was&&window.MKM&&window.MT&&window.MV&&Date.now()-tapS.t<700&&Math.hypot(e.clientX-tapS.x,e.clientY-tapS.y)<10){const q=pt(e),T=window.MT,u=(q[0]-T.cx)/T.S,w=(T.cy-q[1])/T.S,dx=u*T.c+w*T.n,dy=-u*T.n+w*T.c;window.onMapTap&&window.onMapTap((dx+T.px)/KX,(dy+T.py)/KY)}tapS=null;ptr.delete(e.pointerId);lastD=0;lastM=null};m.addEventListener('pointerup',up);m.addEventListener('pointercancel',up);
 m.addEventListener('wheel',e=>{if(!window.MV)return;e.preventDefault();const p=pt(e);setZ(Z*(e.deltaY<0?1.18:1/1.18),p[0],p[1]);rd()},{passive:false});
 m.addEventListener('dblclick',()=>{Z=1;PX=PY=0;free=false;LS('mz','1');$('mrec').hidden=true;rd()});
 $('mzi').onclick=()=>{const V=window.MV;if(V){setZ(Z*1.4,V.W/2,V.H/2);rd()}};$('mzo').onclick=()=>{const V=window.MV;if(V){setZ(Z/1.4,V.W/2,V.H/2);rd()}};
@@ -482,8 +517,28 @@ $('sv').oninput=e=>{v=+e.target.value;$('svv').textContent=v;upd()};
 $('sd').onchange=e=>{forced=e.target.value==='a'?null:+e.target.value;if(forced!==null)s=forced;fired=new Set();upd()};
 $('go').onclick=()=>{if(cur)setD(pk2d(cur,+$('pkin').value))};
 $('lsel').onchange=()=>{LS('lsel',$('lsel').value);fired=new Set();if(mode==='sim'){pick();d=0}upd()};
-document.querySelectorAll('#ty button').forEach(b=>b.onclick=()=>{ti=+b.dataset.t;LS('tt',ti);sync();upd();$('mn-tren').textContent='Tipo '+VT+' '+'NAB'[ti]+' · máx. '+VT+' km/h'});
-const tvs=$('tv');for(let x=30;x<=200;x+=10)tvs.add(new Option(x+' km/h',x));tvs.value=VT;tvs.onchange=()=>{VT=+tvs.value;LS('tv',VT);fired.clear();upd();$('mn-tren').textContent='Tipo '+VT+' '+'NAB'[ti]+' · máx. '+VT+' km/h'};
+document.querySelectorAll('#ty button').forEach(b=>b.onclick=()=>{ti=+b.dataset.t;LS('tt',ti);sync();upd();mnT()});
+const tvs=$('tv');for(let x=30;x<=200;x+=10)tvs.add(new Option(x+' km/h',x));tvs.value=VT;tvs.onchange=()=>{VT=+tvs.value;LS('tv',VT);fired.clear();upd();mnT()};
+$('tlen').value=LT;$('tlen').onchange=()=>{LT=Math.max(0,Math.min(1000,Math.round(+$('tlen').value||0)));$('tlen').value=LT;LS('tl',LT);fired.clear();mnT();upd()};
+for(const id of['ovon','ovm','dm']){const e=$(id),k=LS(id);if(k!==null){if(e.type==='checkbox')e.checked=k==='1';else e.value=k}e.onchange=()=>{LS(id,e.type==='checkbox'?(e.checked?'1':'0'):e.value);if(id==='dm')drvUpd()}}
+let REC=LS('rr')==='1',VMX='',recA=(()=>{try{const t=localStorage.getItem('rw_rec');return t?t.split('\n'):[]}catch(e){return[]}})(),recL=0,recS=0,recLn=null;
+const p2=x=>String(x).padStart(2,'0'),nc=(x,k)=>x==null||x===''||isNaN(x)?'':(+x).toFixed(k).replace('.',',');
+function recSave(){try{localStorage.setItem('rw_rec',recA.join('\n'))}catch(e){REC=false;LS('rr','0')}}
+function rec(nota){if(!REC)return;const n=Date.now();if(!nota&&n-recL<1000)return;if(recA.length>=40000){REC=false;LS('rr','0');recSave();return}recL=n;
+const t=new Date(n),f=t.getFullYear()+'-'+p2(t.getMonth()+1)+'-'+p2(t.getDate())+' '+p2(t.getHours())+':'+p2(t.getMinutes())+':'+p2(t.getSeconds()),l=cur,F=mode==='gps'&&window.LF&&n-window.LF.t<15000?window.LF:null;
+let lat='',lon='',pr='',pk='';if(F){lat=F.lat;lon=F.lon;pr=F.acc}else if(l&&mode!=='gps'){const q=posAt(l,d);lat=q.lat;lon=q.lon}
+if(l)pk=d2pk(l,d);let nt=nota||'';if((l?l.id:null)!==recLn){recLn=l?l.id:null;nt=(nt?nt+' | ':'')+'LÍNEA '+(recLn||'ninguna')}
+recA.push([f,nc(lat,6),nc(lon,6),pr===''?'':Math.round(pr),Math.round(v),VMX,l?l.id:'',nc(pk,3),l?(s>0?'impar':'par'):'',mode==='gps'&&l?Math.round(off*1000):'',mode,'"'+nt.replace(/"/g,'""')+'"'].join(';'));
+if(nota||n-recS>15000){recS=n;recSave()}}
+setInterval(()=>{rec();recUI()},500);
+const recHead='hora;lat;lon;precision_m;vel_kmh;vmax_kmh;linea;pk;sentido;fuera_traza_m;modo;nota';
+function recUI(){const e=$('recb');if(!e)return;e.textContent=REC?'■ Parar la grabación':'● Empezar a grabar';$('recs').textContent=(REC?'Grabando · ':'Detenido · ')+recA.length+' puntos (≈ '+Math.round(recA.join('\n').length/1024)+' KB)'+(recA.length>=40000?' · límite alcanzado':'');$('mn-rec').textContent=REC?'● Grabando · '+recA.length+' puntos':recA.length?recA.length+' puntos guardados':'Registro GPS exportable'}
+$('recb').onclick=()=>{REC=!REC;LS('rr',REC?'1':'0');if(REC){recLn=undefined;rec('INICIO GRABACIÓN')}else{rec();recSave()}recUI()};
+const recFile=()=>{const t=new Date(),nm='RailWay-recorrido-'+t.getFullYear()+p2(t.getMonth()+1)+p2(t.getDate())+'-'+p2(t.getHours())+p2(t.getMinutes())+'.csv';return new File(['\ufeff'+recHead+'\n'+recA.join('\n')],nm,{type:'text/csv'})};
+$('recdl').onclick=()=>{if(!recA.length){$('recs').textContent='No hay nada grabado todavía.';return}recSave();const f=recFile(),u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
+$('recsh').onclick=async()=>{if(!recA.length){$('recs').textContent='No hay nada grabado todavía.';return}recSave();const f=recFile();try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Recorrido RailWay'});return}}catch(e){if(e&&e.name==='AbortError')return}$('recdl').click()};
+let rxT=0;$('recx').onclick=()=>{if(!rxT||Date.now()-rxT>4000){rxT=Date.now();$('recx').textContent='¿Seguro? Pulsa otra vez';setTimeout(()=>{$('recx').textContent='Borrar'},4000);return}rxT=0;recA=[];recSave();$('recx').textContent='Borrar';recUI()};
+recUI();
 function sync(){document.querySelectorAll('#ty button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===ti))}
 $('gps').onclick=()=>{if(!navigator.geolocation){$('st').textContent='Este navegador no ofrece GPS';return}run=false;$('play').textContent='▶ Iniciar marcha simulada';stopGps();mode='gps';prevD=null;wid=navigator.geolocation.watchPosition(p=>{window.LF={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy,t:Date.now()};fix(p.coords.longitude,p.coords.latitude,p.coords.speed)},e=>{$('st').textContent='GPS no disponible: '+e.message+'. Usa el simulador.'},{enableHighAccuracy:true,maximumAge:1000,timeout:15000})};
 function applyTheme(){const m=$('th').value,r=document.documentElement;if(lsn){try{lsn.stop()}catch(e){}lsn=null}
@@ -507,8 +562,9 @@ function enter(g){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)
 $('dgps').onclick=()=>enter(1);$('dsim').onclick=()=>enter(0);
 let cpgN=null;
 window.hubB=()=>{const n=+((/\((\d+)/.exec($('admb').textContent)||[])[1]||0)+ +((/\((\d+)/.exec($('admi').textContent)||[])[1]||0),e=$('hadmn');e.hidden=!n;e.textContent=n};
+const mnT=()=>{$('mn-tren').textContent='Tipo '+VT+' '+'NAB'[ti]+' · máx. '+VT+' km/h'+(LT?' · '+LT+' m':'')};
 function cpg(n){cpgN=n;$('hub').hidden=!!n;document.querySelectorAll('#cfg .sp').forEach(e=>e.hidden=e.dataset.p!==n);const e=n&&document.querySelector('#cfg .sp[data-p="'+n+'"]');$('ct').textContent=e?e.dataset.t:'Ajustes';$('hubv').textContent='RailWay · Beta '+(window.BV||'');
-$('mn-tren').textContent='Tipo '+VT+' '+'NAB'[ti]+' · máx. '+VT+' km/h';scrollTo(0,0)}
+mnT();scrollTo(0,0)}
 document.querySelectorAll('#hub .mn').forEach(b=>b.onclick=()=>cpg(b.dataset.p));
 $('gear').onclick=()=>{$('home').hidden=true;$('cfg').hidden=false;cpg(null)};
 $('back').onclick=()=>{if(cpgN){cpg(null);return}$('cfg').hidden=true;$('home').hidden=false;upd()};
@@ -516,7 +572,7 @@ pick();sync();upd();
 </script>
 <script>
 (()=>{
-const BETA='0.8';window.BV=BETA;
+const BETA='0.9';window.BV=BETA;
 const CFGM=()=>!window.CAB_CONFIG?'No se ha cargado config.js (el móvil tiene una copia antigua). Borra los datos del sitio y recarga.':'config.js está cargado pero sin los datos de Firebase (apiKey vacía).';
 const C=window.CAB_CONFIG||{},F=C.firebase||{},g=id=>document.getElementById(id),
 esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
@@ -582,11 +638,16 @@ if(l)o.pk=+d2pk(l,d).toFixed(3);
 if(mode==='gps'&&window.LF&&Date.now()-window.LF.t<60000){o.lat=+window.LF.lat.toFixed(6);o.lon=+window.LF.lon.toFixed(6);o.prec=Math.round(window.LF.acc)}
 else if(l&&mode!=='gps'){const q=posAt(l,d);o.lat=+q.lat.toFixed(6);o.lon=+q.lon.toFixed(6)}
 const E=(window.LD&&window.LD[1])||[];o.evs=E.slice(0,6).map(e=>{const x=desc(e);return x[2]+' ('+String(x[3]).split(' · ')[0]+') a '+fd(e.ds)});return o}
-g('rep').onclick=()=>{ictx=snap();itp=null;[...g('intp').children].forEach(b=>b.classList.remove('on'));
+g('rep').onclick=()=>{if(window.DRV)return;ictx=snap();itp=null;window.MK=null;g('inmt').textContent='';g('inmk').textContent='📍 Marcar el punto en el mapa';[...g('intp').children].forEach(b=>b.classList.remove('on'));
 g('inev').innerHTML='<option value="">Ninguno / otro sitio</option>'+ictx.evs.map((t,i)=>'<option value="'+i+'">'+esc(t)+'</option>').join('');
 g('inev').hidden=g('inevl').hidden=true;g('intx').value='';g('ingps').checked=true;g('insn').disabled=false;msg('inm','');g('inf').hidden=false;g('inf').scrollTo&&g('inf').scrollTo(0,0)};
 g('intp').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;itp=b.dataset.t;[...g('intp').children].forEach(x=>x.classList.toggle('on',x===b));const m=itp==='mapa'||itp==='dato';g('inev').hidden=g('inevl').hidden=!m;msg('inm','')};
-g('incn').onclick=()=>{g('inf').hidden=true};
+g('incn').onclick=()=>{g('inf').hidden=true;window.MK=null;rdw()};
+const rdw=()=>{if(window.LD)requestAnimationFrame(()=>draw(window.LD[0],window.LD[1]))};
+g('inmk').onclick=()=>{if(!cur){msg('inm','Para marcar un punto hace falta una línea en el mapa.');return}g('inf').hidden=true;window.MKM=true;g('mkb').hidden=false};
+g('mkc').onclick=()=>{window.MKM=false;g('mkb').hidden=true;g('inf').hidden=false};
+window.onMapTap=(lon,lat)=>{window.MKM=false;g('mkb').hidden=true;const l=cur,o={lat:+lat.toFixed(6),lon:+lon.toFixed(6),linea:null,pk:null};if(l){const q=proj(l,lon*KX,lat*KY);o.linea=l.id;o.pk=+d2pk(l,q.d).toFixed(3)}ictx.mk=o;window.MK={lon,lat};rdw();
+g('inmt').textContent='Punto marcado: '+(l?'L'+l.id+' · PK '+f1(o.pk):o.lat+', '+o.lon);g('inmk').textContent='📍 Cambiar el punto marcado';g('inf').hidden=false;rec('PUNTO MARCADO '+(l?'L'+l.id+' PK '+f1(o.pk):''))};
 async function flushInf(){if(flg||!au||!au.currentUser||!navigator.onLine)return 0;flg=true;let n=0;
 try{let q=qInf();while(q.length){const o=q[0];await db.collection('informes').add({uid:au.currentUser.uid,usuario:String(window.SES||au.currentUser.email||'').slice(0,80),tipo:o.tipo,texto:o.texto,linea:o.linea,pk:o.pk,lat:o.lat,lon:o.lon,prec:o.prec,vel:o.vel,modo:o.modo,sentido:o.sentido,evento:o.evento,beta:o.beta,datos:o.datos,pantalla:o.pantalla,creado:firebase.firestore.FieldValue.serverTimestamp(),estado:'nuevo'});q.shift();sInf(q);n++}}catch(e){}
 flg=false;return n}
@@ -595,9 +656,10 @@ g('insn').onclick=async()=>{if(!itp)return msg('inm','Elige el tipo de problema.
 const tx=g('intx').value.trim();if((itp==='app'||itp==='idea')&&tx.length<5)return msg('inm','Cuéntanos brevemente qué pasa.');
 const o={tipo:itp,texto:tx.slice(0,500),linea:null,pk:null,lat:null,lon:null,prec:null,vel:null,modo:ictx.modo,sentido:ictx.sentido,evento:null,beta:BETA,datos:String(D.dataVer||''),pantalla:innerWidth+'x'+innerHeight};
 if(g('ingps').checked)Object.assign(o,{linea:ictx.linea,pk:ictx.pk,lat:ictx.lat,lon:ictx.lon,prec:ictx.prec,vel:ictx.vel});
+if(ictx.mk){const m=ictx.mk;o.lat=m.lat;o.lon=m.lon;o.prec=null;if(m.linea){o.linea=m.linea;o.pk=m.pk}o.texto=('[Punto marcado en el mapa'+(ictx.lat!=null?'; GPS '+ictx.lat+','+ictx.lon:'')+'] '+o.texto).slice(0,580)}
 const ei=g('inev').value;if((itp==='mapa'||itp==='dato')&&ei!=='')o.evento=ictx.evs[+ei];
 const q=qInf();q.push(o);sInf(q);g('insn').disabled=true;msg('inm','Enviando…',1);
-await flushInf();
+await flushInf();rec('INFORME '+itp);window.MK=null;rdw();
 if(!qInf().length){msg('inm','Enviado. ¡Gracias!',1);setTimeout(()=>{g('inf').hidden=true},1400)}
 else{msg('inm','Guardado. Se enviará cuando haya conexión y hayas entrado con tu cuenta.',1);setTimeout(()=>{g('inf').hidden=true},2200)}};
 const rInf=()=>{const f=g('if').value,L=inf.filter(u=>f==='all'||u.estado===f);
