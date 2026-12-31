@@ -167,14 +167,45 @@ svg#map{aspect-ratio:3/2;height:auto}
 svg text.lr{font-size:10.5px;font-weight:700;fill:#ff9a3c}
 #mkb{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:30;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:11px 14px;border-radius:14px;background:linear-gradient(90deg,#ff2d8a,#c2185b);color:#fff;font:italic 800 17px Barlow,sans-serif;box-shadow:0 8px 28px rgba(255,45,138,.4)}#mkb[hidden]{display:none}#mkb button{background:rgba(0,0,0,.28);color:#fff;border:0;border-radius:10px;padding:8px 12px;font:inherit;font-size:15px}
 .mk circle{fill:#ff2d8a;stroke:#fff;stroke-width:2}.mk .rg{fill:none;stroke:#ff2d8a;stroke-width:2;opacity:.7}
-@media(min-height:521px){body.drv .sign{width:140px;height:140px}body.drv .sign .num{font-size:72px}body.drv .kv .num{font-size:46px!important}body.drv .ch{min-width:50px;height:50px;font-size:27px}body.drv #ev .t{font-size:19px!important}body.drv #ev .t small{font-size:14px!important}body.drv #ev .d{font-size:32px!important}body.drv #al{font-size:26px!important}}
-@media(min-height:521px) and (min-width:700px){body.drv .sign{width:190px;height:190px}body.drv .sign .num{font-size:100px}body.drv .kv .num{font-size:74px!important}body.drv .ch{min-width:64px;height:64px;font-size:36px}body.drv #ev .t{font-size:25px!important}body.drv #ev .t small{font-size:18px!important}body.drv #ev .d{font-size:44px!important}}
 body.drv #rep,body.drv #gear{opacity:.35}
 .zn.tun2{stroke:var(--card);stroke-width:2.4;stroke-dasharray:5 4;opacity:1;stroke-linecap:butt}
 svg circle.pkd{fill:var(--mut);stroke:none}svg circle.stm{fill:var(--mut);stroke:var(--card);stroke-width:1.5}
 svg rect.stn{fill:#fff;stroke:#000;stroke-width:1.8}
 svg text{font-family:Barlow,sans-serif;pointer-events:none;paint-order:stroke;stroke:var(--card);stroke-width:3.4px;stroke-linejoin:round}
 svg text.lbl{font-size:11.5px;font-weight:700;fill:var(--tx)}svg text.lm{font-size:10px;font-weight:600;fill:var(--mut)}svg text.lt2{font-size:10.5px;font-weight:700;fill:var(--tu)}svg text.pkt{font-size:9.5px;font-weight:600;fill:var(--mut)}
+
+/* ===== v10: velocidades dentro del mapa, mapa grande ===== */
+:root{--hs:84px;--pill:color-mix(in srgb,var(--card) 84%,transparent)}
+@media (min-width:700px) and (min-height:600px){:root{--hs:124px}}
+@media (orientation:landscape) and (max-height:520px){:root{--hs:66px}}
+.hud{position:absolute;left:8px;top:8px;z-index:3;display:flex;flex-direction:column;gap:8px;align-items:flex-start;pointer-events:none}
+.hsign{width:var(--hs);height:var(--hs);border-radius:50%;background:#fff;border:calc(var(--hs)*.125) solid #d0231a;color:#111;display:grid;place-items:center;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
+.hsign .num{font-size:calc(var(--hs)*.46);line-height:1}
+.hreal{display:flex;align-items:baseline;gap:4px;padding:4px 10px 5px;border-radius:14px;background:var(--pill);border:1px solid var(--ln);backdrop-filter:blur(4px)}
+.hreal .num{font-size:calc(var(--hs)*.62);line-height:1}.hreal .over{color:var(--red)}
+.hreal small{font:700 calc(var(--hs)*.15)/1 Barlow,sans-serif;color:var(--mut);text-transform:uppercase}
+.hreal .vt{margin:0 0 0 2px;width:.7em;font-size:calc(var(--hs)*.38)}
+.hcan{display:flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;border-radius:99px;background:var(--pill);border:1px solid var(--ln)}
+.hcan small{font:700 calc(var(--hs)*.13)/1 Barlow,sans-serif;color:var(--mut);text-transform:uppercase}
+.hch{min-width:calc(var(--hs)*.5);height:calc(var(--hs)*.5);padding:0 6px;border-radius:99px;border:3px solid #3da5ff;display:grid;place-items:center;font-size:calc(var(--hs)*.3);line-height:1}
+.hbar{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;display:flex;gap:8px;align-items:center;justify-content:space-between;pointer-events:none;font-size:13px}
+.hbar #st,.hbar .hpk{padding:5px 10px;border-radius:99px;background:var(--pill);border:1px solid var(--ln);white-space:nowrap}
+.hbar #st{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}.hpk{flex:none;font-weight:600}.hpk b{font-weight:800}.hpk .un{font-size:.8em;margin-left:2px;color:var(--mut)}
+@media (orientation:portrait),(max-width:599px){
+ main{display:flex;flex-direction:column;height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding-top:6px;padding-bottom:8px}
+ #home:not([hidden]){flex:1;min-height:0;display:flex;flex-direction:column}
+ #home>header{margin:0 0 6px}
+ #home>#mapw{flex:1 1 auto;min-height:200px}
+ #mapw svg#map{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+ #home>#ev{flex:0 0 auto;max-height:30dvh;overflow-y:auto;margin:8px 0 0}
+ #cfg{overflow-y:auto;min-height:0;flex:1}
+}
+@media (orientation:landscape) and (min-width:600px){
+ #home:not([hidden]){grid-template-rows:auto auto minmax(0,1fr)}
+ #home>#lt{grid-row:2}#home>#ev{grid-row:3}#home>#mapw{grid-row:1/4}
+}
+@media(min-height:521px){body.drv{--hs:104px}body.drv #ev .t{font-size:19px!important}body.drv #ev .t small{font-size:14px!important}body.drv #ev .d{font-size:32px!important}body.drv #al{font-size:26px!important}}
+@media(min-height:521px) and (min-width:700px){body.drv{--hs:150px}body.drv #ev .t{font-size:25px!important}body.drv #ev .t small{font-size:18px!important}body.drv #ev .d{font-size:44px!important}}
 </style>
 </head>
 <body>
@@ -224,18 +255,14 @@ svg text.lbl{font-size:11.5px;font-weight:700;fill:var(--tx)}svg text.lm{font-si
 <div id="nv" hidden role="status"><span>Hay una versión nueva de RailWay. Se usará la próxima vez que abras la app.</span><button id="nvb">Actualizar ahora</button></div>
 <div id="home">
 <header><div><b id="ln">Sin línea</b><br><span id="sen">–</span></div><div class="hb"><button id="rep" class="gear" aria-label="Informar de un problema">⚑</button><button id="gear" class="gear" aria-label="Ajustes">⚙</button></div></header>
-<section class="top">
-  <div class="sg"><div class="sign"><span class="num" id="vm">–</span></div><small>Máxima</small></div>
-  <div class="kv">
-    <div><small>Velocidad real</small><span class="num" id="vc">0</span><span class="vt" id="vt" aria-hidden="true"></span></div>
-    <div><small>PK</small><span class="num" id="pk">–</span></div>
-    <div><small>Canal tren-tierra</small><span class="ch num" id="cn">–</span></div>
-    <div><small>Rampa caract.</small><span class="num" id="rmp">–</span></div>
-    <div class="full"><small>Estado</small><span id="st" style="font-size:15px">–</span></div>
-  </div>
-</section>
 <div id="lt" class="lt"></div>
 <div id="mapw"><svg id="map" viewBox="0 0 360 240" role="img" aria-label="Trazado de la vía"></svg>
+<div class="hud">
+<div class="hsign" aria-label="Velocidad máxima"><span class="num" id="vm">–</span></div>
+<div class="hreal" aria-label="Velocidad real"><span class="num" id="vc">0</span><span class="vt" id="vt" aria-hidden="true"></span><small>km/h</small></div>
+<div class="hcan" aria-label="Canal tren-tierra"><small>Canal</small><span class="hch num" id="cn">–</span></div>
+</div>
+<div class="hbar"><span id="st">–</span><span class="hpk">PK <b id="pk">–</b> · <b id="rmp">–</b></span></div>
 <div class="mctl"><button id="mzi" type="button" aria-label="Acercar">+</button><button id="mzo" type="button" aria-label="Alejar">−</button><button id="mrec" type="button" aria-label="Centrar en el tren" hidden>⌖</button></div></div>
 <ul id="ev"></ul>
 </div>
@@ -265,6 +292,8 @@ svg text.lbl{font-size:11.5px;font-weight:700;fill:var(--tx)}svg text.lm{font-si
 <h2>Distancia de los avisos</h2>
 <div class="row"><label for="a1">Aviso 1 (m)</label><input id="a1" type="number" value="500" min="50" step="50"><label for="a2">Aviso 2 (m)</label><input id="a2" type="number" value="150" min="20" step="10"></div>
 <div class="row"><label><input id="snd" type="checkbox" checked> Sonido</label><label><input id="vib" type="checkbox" checked> Vibración</label></div>
+<div class="row"><label for="alead">Adelanto de los avisos</label><select id="alead"><option value="0">0 s (exacto)</option><option value="1">1 s</option><option value="2" selected>2 s</option><option value="3">3 s</option><option value="4">4 s</option><option value="5">5 s</option></select></div>
+<p class="note" style="margin:2px 2px 10px;color:var(--mut);font-size:13px">El aviso se adelanta la distancia que recorre el tren en ese tiempo (a 100 km/h, 2 s son 55 m). Compensa el retraso del GPS, del sonido y de la pantalla.</p>
 <h2>Exceso de velocidad</h2>
 <div class="row"><label><input id="ovon" type="checkbox" checked> Avisar si supero la velocidad máxima</label></div>
 <div class="row"><label for="ovm">Margen permitido</label><select id="ovm"><option value="0">0 km/h</option><option value="2">2 km/h</option><option value="3">3 km/h</option><option value="5" selected>5 km/h</option><option value="10">10 km/h</option></select></div>
@@ -445,12 +474,12 @@ $('st').textContent=tin?'En túnel «'+tin[3]+'»: salida en '+fd(s>0?tin[1]-d:d
 const lt=$('lt'),ag=ageH(),lo=$('lton').checked&&vg&&(lim||ag>24);lt.className='lt'+(lo?' on':'')+(ag>48?' bad':'');
 lt.innerHTML=lo?'LTV: documento del '+D.lv+(ag>48?' <span class="rd">· CADUCADO (hace '+Math.floor(ag/24)+' días). Solo demostración.</span>':ag>24?' <b>· falta el documento de hoy</b>':'')+(lim?'<br><b>LTV activa '+lim.v+' km/h</b> · vía '+lim.via+' · '+lim.mot.toLowerCase()+(al.length>1?' · +'+(al.length-1)+' más':'')+(lim.csv?' · CSV':'')+(lim.cab?' · solo vehículo de cabeza':'')+(lim.obs?'<br><small>'+lim.obs+'</small>':''):''):'';
 const E=evs(l,d,s);
-E.forEach(e=>{if(!avisa(e))return;const lv=e.ds*1000<=+$('a2').value?2:e.ds*1000<=+$('a1').value?1:0;if(!lv)return;const kb=l.id+e.k+e.bd.toFixed(3)+(e.ltv?e.ltv.id:'')+(s>0)+ti+'.'+VT,key=kb+':'+lv;if(!fired.has(key)){fired.add(key);if(lv===2)fired.add(kb+':1');alerta(e,lv,e.ds)}});
+E.forEach(e=>{if(!avisa(e))return;const ad=v>3?v/3.6*(+$('alead').value):0,lv=e.ds*1000<=+$('a2').value+ad?2:e.ds*1000<=+$('a1').value+ad?1:0;if(!lv)return;const kb=l.id+e.k+e.bd.toFixed(3)+(e.ltv?e.ltv.id:'')+(s>0)+ti+'.'+VT,key=kb+':'+lv;if(!fired.has(key)){fired.add(key);if(lv===2)fired.add(kb+':1');alerta(e,lv,e.ds)}});
 $('ev').innerHTML=E.slice(0,6).map(e=>{const[c,ch,t,sb]=desc(e);return'<li class="k-'+c+'"><span class="ic '+c+'">'+ch+'</span><span class="t">'+t+'<small>'+sb+'</small></span><span class="d num">'+fd(e.ds)+'</span></li>'}).join('')||'<li><span class="t">Sin eventos previstos en los próximos 40 km</span></li>';
 draw(l,E)}
 const esq=u=>String(u).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let Z=Math.max(.15,Math.min(8,+(LS('mz')||1)||1)),PX=0,PY=0,free=false,tUser=0;
-function draw(l,E){const mp=$("map"),bw=mp.clientWidth,bh=mp.clientHeight,H=bh>560?360:240,W=bw>0&&bh>0?Math.max(H,Math.min(900,Math.round(H*bw/bh))):360;if(mp.getAttribute("viewBox")!=="0 0 "+W+" "+H)mp.setAttribute("viewBox","0 0 "+W+" "+H);window.LD=[l,E];window.MV={W,H,bw,bh};
+let Z=Math.max(.15,Math.min(16,+(LS('mz2')||8)||8)),PX=0,PY=0,free=false,tUser=0;
+function draw(l,E){const mp=$("map"),bw=mp.clientWidth,bh=mp.clientHeight,kk=Math.max(1,Math.min(1.6,Math.min(bw,bh)/330)),H=bh>0?Math.max(120,Math.round(bh/kk)):240,W=bw>0?Math.max(120,Math.round(bw/kk)):360;if(mp.getAttribute("viewBox")!=="0 0 "+W+" "+H)mp.setAttribute("viewBox","0 0 "+W+" "+H);window.LD=[l,E];window.MV={W,H,bw,bh};
 if(free&&Date.now()-tUser>15000){PX=PY=0;free=false;$('mrec').hidden=true}
 const S=34*Z,cx=W/2+PX,cy=H*.79+PY,pos=posAt(l,d),a=l.t[pos.i],b=l.t[pos.i+1],br=Math.atan2((b[0]-a[0])*KX*s,(b[1]-a[1])*KY*s),c=Math.cos(br),n=Math.sin(br),px=pos.lon*KX,py=pos.lat*KY;window.MT={cx,cy,S,c,n,px,py};const 
 Rk=(Math.hypot(W,H)*.5+Math.hypot(PX,PY)+H*.3)/S+.3,
@@ -487,7 +516,7 @@ h+='<path class="me" d="M'+cx.toFixed(1)+' '+(cy-16).toFixed(1)+'L'+(cx+11).toFi
 (()=>{const m=$('map'),ptr=new Map();let lastD=0,lastM=null;
 const rd=()=>requestAnimationFrame(()=>{if(window.LD)draw(window.LD[0],window.LD[1])});
 const mark=()=>{free=true;tUser=Date.now();$('mrec').hidden=false};
-const setZ=(nz,mx,my)=>{const V=window.MV;if(!V)return;nz=Math.max(.15,Math.min(8,nz));const k=nz/Z,ax=V.W/2+PX,ay=V.H*.79+PY;PX=mx+(ax-mx)*k-V.W/2;PY=my+(ay-my)*k-V.H*.79;Z=nz;LS('mz',Z.toFixed(3));mark()};
+const setZ=(nz,mx,my)=>{const V=window.MV;if(!V)return;nz=Math.max(.15,Math.min(16,nz));const k=nz/Z,ax=V.W/2+PX,ay=V.H*.79+PY;PX=mx+(ax-mx)*k-V.W/2;PY=my+(ay-my)*k-V.H*.79;Z=nz;LS('mz2',Z.toFixed(3));mark()};
 const pt=e=>{const r=m.getBoundingClientRect(),V=window.MV;return[(e.clientX-r.left)*V.W/r.width,(e.clientY-r.top)*V.H/r.height]};
 let tapS=null;
 m.addEventListener('pointerdown',e=>{if(!window.MV)return;try{m.setPointerCapture(e.pointerId)}catch(x){}ptr.set(e.pointerId,pt(e));lastD=0;lastM=null;tapS=ptr.size===1?{t:Date.now(),x:e.clientX,y:e.clientY}:null});
@@ -497,21 +526,23 @@ else if(ptr.size===2){const ps=[...ptr.values()],dist=Math.hypot(ps[0][0]-ps[1][
 if(lastM){PX+=mx-lastM[0];PY+=my-lastM[1]}if(lastD&&dist>0)setZ(Z*dist/lastD,mx,my);lastD=dist;lastM=[mx,my];mark();rd()}});
 const up=e=>{const was=tapS&&ptr.size===1&&e.type==='pointerup';if(was&&window.MKM&&window.MT&&window.MV&&Date.now()-tapS.t<700&&Math.hypot(e.clientX-tapS.x,e.clientY-tapS.y)<10){const q=pt(e),T=window.MT,u=(q[0]-T.cx)/T.S,w=(T.cy-q[1])/T.S,dx=u*T.c+w*T.n,dy=-u*T.n+w*T.c;window.onMapTap&&window.onMapTap((dx+T.px)/KX,(dy+T.py)/KY)}tapS=null;ptr.delete(e.pointerId);lastD=0;lastM=null};m.addEventListener('pointerup',up);m.addEventListener('pointercancel',up);
 m.addEventListener('wheel',e=>{if(!window.MV)return;e.preventDefault();const p=pt(e);setZ(Z*(e.deltaY<0?1.18:1/1.18),p[0],p[1]);rd()},{passive:false});
-m.addEventListener('dblclick',()=>{Z=1;PX=PY=0;free=false;LS('mz','1');$('mrec').hidden=true;rd()});
+m.addEventListener('dblclick',()=>{Z=8;PX=PY=0;free=false;LS('mz2','8');$('mrec').hidden=true;rd()});
 $('mzi').onclick=()=>{const V=window.MV;if(V){setZ(Z*1.4,V.W/2,V.H/2);rd()}};$('mzo').onclick=()=>{const V=window.MV;if(V){setZ(Z/1.4,V.W/2,V.H/2);rd()}};
 $('mrec').onclick=()=>{PX=PY=0;free=false;$('mrec').hidden=true;rd()};
 for(const id of['mpkon','meson','mrpon']){const v=LS(id);if(v!==null)$(id).checked=v==='1';$(id).onchange=()=>{LS(id,$(id).checked?'1':'0');rd()}}})();
-function fix(lon,lat,sp){const x=lon*KX,y=lat*KY;let best=null;
+let pT=0,pD=null,dFix=0,tFix=0;
+function fix(lon,lat,sp,ts){const x=lon*KX,y=lat*KY;let best=null;
 for(const l of LN){if(x<l.bb[0]||x>l.bb[1]||y<l.bb[2]||y>l.bb[3])continue;const p=proj(l,x,y);if(!best||p.off<best.p.off)best={l,p}}
 const f=$('lsel').value;if(f!=='a'){const l=LN.find(q=>q.id===f);best={l,p:proj(l,x,y)}}
 if(!best||best.p.off>.6){cur=null;upd();return}
 if(cur&&best.l!==cur&&f==='a'){const pc=proj(cur,x,y);if(pc.off<=best.p.off+.1||++candN<3)best={l:cur,p:pc};else{candN=0;fired=new Set();prevD=null}}else candN=0;
 const p=best.p;cur=best.l;off=p.off;if(prevD!==null&&Math.abs(p.d-prevD)>.015){if(forced===null)s=Math.sign(p.d-prevD);prevD=p.d}else if(prevD===null)prevD=p.d;if(forced!==null)s=forced;
-v=(sp||0)*3.6;d=p.d;lastFix=Date.now();estim=false;upd()}
+const n=Date.now(),age=Math.max(0,Math.min(3000,ts?n-ts:0));if(sp==null||isNaN(sp)){if(pT&&pD!==null){const dt=(n-pT)/3600000;sp=dt>1e-4?Math.abs(p.d-pD)/dt/3.6:0}else sp=0}
+pT=n;pD=p.d;v=sp*3.6;d=Math.max(0,Math.min(cur.len,p.d+s*v/3600*age/1000));dFix=d;tFix=n;lastFix=n;estim=false;upd()}
 function setD(x){d=Math.max(0,Math.min(cur.len,x));fired=new Set();upd()}
 function pick(){const id=$('lsel').value;cur=LN.find(q=>q.id===(id==='a'?'100':id))||LN[0]}
 const stopGps=()=>{if(wid!==null){navigator.geolocation.clearWatch(wid);wid=null}};
-setInterval(()=>{if(mode==='sim'&&run&&cur){d+=s*(v*(+$('sm').value)/3600)*.25;if(d<=0||d>=cur.len){d=Math.max(0,Math.min(cur.len,d));run=false;$('play').textContent='▶ Iniciar marcha simulada'}upd()}else if(mode==='gps'&&cur&&Date.now()-lastFix>3000&&cur.TU.some(x=>d>=x[0]&&d<=x[1])){d=Math.max(0,Math.min(cur.len,d+s*v/3600*.25));estim=true;upd()}},250);
+setInterval(()=>{if(mode==='sim'&&run&&cur){d+=s*(v*(+$('sm').value)/3600)*.25;if(d<=0||d>=cur.len){d=Math.max(0,Math.min(cur.len,d));run=false;$('play').textContent='▶ Iniciar marcha simulada'}upd()}else if(mode==='gps'&&cur&&tFix&&!document.hidden){const n=Date.now(),age=n-tFix,tun=cur.TU.some(x=>d>=x[0]&&d<=x[1]);if(age>=250&&v>2&&(age<=3500||tun)){d=Math.max(0,Math.min(cur.len,dFix+s*v/3600*age/1000));estim=age>3000;upd()}}},250);
 $('play').onclick=()=>{stopGps();mode='sim';pick();run=!run;if(forced!==null)s=forced;$('play').textContent=run?'⏸ Pausar':'▶ Iniciar marcha simulada';try{ac=ac||new(window.AudioContext||window.webkitAudioContext)()}catch(e){}upd()};
 $('sv').oninput=e=>{v=+e.target.value;$('svv').textContent=v;upd()};
 $('sd').onchange=e=>{forced=e.target.value==='a'?null:+e.target.value;if(forced!==null)s=forced;fired=new Set();upd()};
@@ -520,7 +551,7 @@ $('lsel').onchange=()=>{LS('lsel',$('lsel').value);fired=new Set();if(mode==='si
 document.querySelectorAll('#ty button').forEach(b=>b.onclick=()=>{ti=+b.dataset.t;LS('tt',ti);sync();upd();mnT()});
 const tvs=$('tv');for(let x=30;x<=200;x+=10)tvs.add(new Option(x+' km/h',x));tvs.value=VT;tvs.onchange=()=>{VT=+tvs.value;LS('tv',VT);fired.clear();upd();mnT()};
 $('tlen').value=LT;$('tlen').onchange=()=>{LT=Math.max(0,Math.min(1000,Math.round(+$('tlen').value||0)));$('tlen').value=LT;LS('tl',LT);fired.clear();mnT();upd()};
-for(const id of['ovon','ovm','dm']){const e=$(id),k=LS(id);if(k!==null){if(e.type==='checkbox')e.checked=k==='1';else e.value=k}e.onchange=()=>{LS(id,e.type==='checkbox'?(e.checked?'1':'0'):e.value);if(id==='dm')drvUpd()}}
+for(const id of['ovon','ovm','dm','alead']){const e=$(id),k=LS(id);if(k!==null){if(e.type==='checkbox')e.checked=k==='1';else e.value=k}e.onchange=()=>{LS(id,e.type==='checkbox'?(e.checked?'1':'0'):e.value);if(id==='dm')drvUpd()}}
 let REC=LS('rr')==='1',VMX='',recA=(()=>{try{const t=localStorage.getItem('rw_rec');return t?t.split('\n'):[]}catch(e){return[]}})(),recL=0,recS=0,recLn=null;
 const p2=x=>String(x).padStart(2,'0'),nc=(x,k)=>x==null||x===''||isNaN(x)?'':(+x).toFixed(k).replace('.',',');
 function recSave(){try{localStorage.setItem('rw_rec',recA.join('\n'))}catch(e){REC=false;LS('rr','0')}}
@@ -540,7 +571,7 @@ $('recsh').onclick=async()=>{if(!recA.length){$('recs').textContent='No hay nada
 let rxT=0;$('recx').onclick=()=>{if(!rxT||Date.now()-rxT>4000){rxT=Date.now();$('recx').textContent='¿Seguro? Pulsa otra vez';setTimeout(()=>{$('recx').textContent='Borrar'},4000);return}rxT=0;recA=[];recSave();$('recx').textContent='Borrar';recUI()};
 recUI();
 function sync(){document.querySelectorAll('#ty button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===ti))}
-$('gps').onclick=()=>{if(!navigator.geolocation){$('st').textContent='Este navegador no ofrece GPS';return}run=false;$('play').textContent='▶ Iniciar marcha simulada';stopGps();mode='gps';prevD=null;wid=navigator.geolocation.watchPosition(p=>{window.LF={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy,t:Date.now()};fix(p.coords.longitude,p.coords.latitude,p.coords.speed)},e=>{$('st').textContent='GPS no disponible: '+e.message+'. Usa el simulador.'},{enableHighAccuracy:true,maximumAge:1000,timeout:15000})};
+$('gps').onclick=()=>{if(!navigator.geolocation){$('st').textContent='Este navegador no ofrece GPS';return}run=false;$('play').textContent='▶ Iniciar marcha simulada';stopGps();mode='gps';prevD=null;pT=0;pD=null;tFix=0;wid=navigator.geolocation.watchPosition(p=>{window.LF={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy,t:Date.now()};fix(p.coords.longitude,p.coords.latitude,p.coords.speed,p.timestamp)},e=>{$('st').textContent='GPS no disponible: '+e.message+'. Usa el simulador.'},{enableHighAccuracy:true,maximumAge:1000,timeout:15000})};
 function applyTheme(){const m=$('th').value,r=document.documentElement;if(lsn){try{lsn.stop()}catch(e){}lsn=null}
 if(m==='light'||m==='dark'){r.dataset.theme=m;$('thn').textContent='';return}
 delete r.dataset.theme;$('thn').textContent='Sigue el modo del dispositivo';
@@ -572,7 +603,7 @@ pick();sync();upd();
 </script>
 <script>
 (()=>{
-const BETA='0.9';window.BV=BETA;
+const BETA='0.9.1';window.BV=BETA;
 const CFGM=()=>!window.CAB_CONFIG?'No se ha cargado config.js (el móvil tiene una copia antigua). Borra los datos del sitio y recarga.':'config.js está cargado pero sin los datos de Firebase (apiKey vacía).';
 const C=window.CAB_CONFIG||{},F=C.firebase||{},g=id=>document.getElementById(id),
 esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
